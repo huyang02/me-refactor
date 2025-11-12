@@ -1,0 +1,292 @@
+import { useCallback } from "react"
+import { OrbitingCirclesDemo } from "@/components/orbiting-circles-demo"
+import { Highlighter } from "@/components/ui/highlighter"
+import { BackButton } from "@/components/ui/back-button"
+
+const experience = [
+  {
+    role: "Java 后端开发工程师",
+    company: "子虚科技",
+    period: "2024.07 - 2024.12",
+    details: [
+      "负责电商平台核心业务模块开发，使用 Spring Boot + MyBatis 构建 RESTful API，日均处理请求量 50 万+",
+      "优化数据库查询性能，通过 Redis 缓存与 MySQL 索引优化，接口响应时间从 800ms 降低至 200ms",
+      "设计并实现分布式锁机制，解决高并发场景下的库存扣减问题，保证数据一致性",
+      "集成 Spring Cloud 微服务架构，使用 Nacos 作为注册中心，Gateway 实现统一路由与限流",
+    ],
+    highlightColor: "#FFD700",
+  },
+  {
+    role: "全栈开发实习生",
+    company: "乌有科技公司",
+    period: "2024.01 - 2024.06",
+    details: [
+      "参与企业级管理平台后端开发，基于 Spring MVC + Hibernate 实现用户权限管理与数据统计分析",
+      "使用 RabbitMQ 实现异步消息处理，提升系统吞吐量 40%，支持定时任务与消息重试机制",
+      "配合前端团队完成接口联调，编写单元测试覆盖率达到 80%，保障代码质量",
+      "使用 Docker 容器化部署应用，Jenkins 自动化构建，实现持续集成与持续部署",
+    ],
+    highlightColor: "#87CEEB",
+  },
+  {
+    role: "校园技术负责人",
+    company: "高校创新实验室",
+    period: "2023.09 - 2024.06",
+    details: [
+      "带领 6 人团队完成智慧校园小程序全栈开发，后端使用 Spring Boot，用户量突破 5000+",
+      "主导代码规范制定与 CI 流程建设，推动团队工程化实践，代码审查流程规范化",
+      "使用 MySQL 设计数据库表结构，Redis 缓存热点数据，提升系统性能 35%",
+      "举办 4 场技术分享，内容涵盖 Spring Boot 实战、微服务架构、前端性能优化等",
+    ],
+    highlightColor: "#98D8C8",
+  },
+]
+
+const skills = [
+  {
+    name: "后端开发",
+    items: ["Java", "Spring Boot", "Spring Cloud", "Spring MVC", "MyBatis"],
+  },
+  {
+    name: "数据库与中间件",
+    items: ["MySQL", "Redis", "MongoDB",  "Docker"],
+  },
+  {
+    name: "前端开发",
+    items: ["HTML5", "CSS3", "JavaScript", "TypeScript", "Tailwind CSS"],
+  },
+  {
+    name: "框架与工具",
+    items: ["React", "Next.js", "Vite", "React Query", "Spring Boot", "Spring Cloud", "Spring MVC", "MyBatis"],
+  },
+  {
+    name: "工程能力",
+    items: ["Git", "Maven", "Gradle", "Jenkins", "Vitest", "Playwright", "Ctrl+C/V"],
+  },
+]
+
+const projects = [
+  {
+    title: "企业级电商平台后端系统",
+    link: "https://github.com/huyang02",
+    description:
+      "基于 Spring Boot + Spring Cloud 构建的微服务架构电商平台，包含商品管理、订单处理、支付集成、用户中心等核心模块，支持高并发与分布式部署。",
+    highlights: [
+      "采用 Spring Cloud Gateway 统一网关，Redis 缓存优化查询性能提升 60%",
+      "集成 RabbitMQ 实现异步订单处理，MySQL 分库分表支撑百万级数据",
+      "使用 Docker + Jenkins 实现 CI/CD 自动化部署，响应时间控制在 200ms 内",
+    ],
+    highlightColor: "#FF6B6B",
+  },
+  {
+    title: "智能学习管理系统",
+    link: "https://github.com/huyang02",
+    description:
+      "Spring Boot + MyBatis 开发的学习管理平台，提供课程管理、作业提交、成绩统计等功能，支持多租户架构与权限控制。",
+    highlights: [
+      "基于 Spring Security 实现 JWT 认证与 RBAC 权限控制",
+      "使用 Elasticsearch 实现全文搜索，支持课程内容与作业快速检索",
+      "前后端分离架构，RESTful API 设计，接口响应时间优化至 150ms",
+    ],
+    highlightColor: "#4ECDC4",
+  },
+  {
+    title: "YoungUI 组件库",
+    link: "https://young04.top",
+    description:
+      "基于 React + Tailwind 打造的轻量级组件库，封装 30+ 常用组件，支持深浅色主题与动效配置。",
+    highlights: ["提供 Storybook 演示与完整 TypeScript 类型", "沉淀在多个内部项目中复用"],
+    highlightColor: "#95E1D3",
+  },
+  {
+    title: "智能课程助手",
+    link: "https://github.com/huyang02",
+    description:
+      "通过课程爬虫 + LLM Prompt，总结课堂重点并推送待办提醒，实现课表与学习效率的双提升。",
+    highlights: ["调用 Claude API 生成课堂摘要", "适配移动端与桌面端双端界面"],
+    highlightColor: "#F7DC6F",
+  },
+]
+
+const readmeSummary = {
+  title: "React + TypeScript + Vite",
+  body: "This example is only for demonstration purposes, and not all of the content is true.",
+  bullets: [
+    "@vitejs/plugin-react 使用 Babel 或 SWC 提供快速刷新",
+    "可根据 README 指引启用 React Compiler 或拓展 ESLint 配置",
+    "适合快速搭建现代前端项目，再逐步引入所需能力"
+  ],
+}
+
+const quickActions = [
+  {
+    label: "下载简历",
+    onClick: () => window.open("https://young04.top/resume.pdf", "_blank"),
+  },
+  {
+    label: "预约面试",
+    onClick: () => window.open("mailto:501543470@qq.com?subject=Interview%20Request"),
+  },
+  {
+    label: "关注更新",
+    onClick: () => window.open("https://github.com/huyang02", "_blank"),
+  },
+]
+
+export default function ResumePage() {
+  const handleAction = useCallback((fn: () => void) => {
+    fn()
+  }, [])
+
+  return (
+    <div className="min-h-screen w-full bg-white text-gray-900">
+      <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-12 px-4 py-12 sm:px-6 sm:py-16">
+        <BackButton to="/" />
+
+        <section className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden bg-white">
+          <OrbitingCirclesDemo className="h-[260px] w-full sm:h-[340px] md:h-[460px] lg:h-[520px]" />
+        </section>
+
+        <section className="rounded-3xl border border-gray-200 bg-white shadow-xl transition-all duration-300 ease-in-out hover:shadow-2xl">
+          <div className="grid gap-10 p-8 sm:p-10 lg:grid-cols-2 lg:items-center">
+            <div className="space-y-6">
+              <div className="space-y-3">
+                <p className="text-xs font-medium uppercase tracking-[0.35em] text-gray-500">个人简历</p>
+                <h1 className="text-3xl font-semibold leading-tight text-gray-900 sm:text-4xl">
+                  Huyang· <Highlighter action="highlight" color="#FFD700" playOnHover={true}>Java 后端工程师</Highlighter>
+                </h1>
+                <p className="text-sm leading-6 text-gray-600">
+                  专注于 <Highlighter action="underline" color="#4A90E2" playOnHover={true}>Java 后端开发</Highlighter> 
+                  与 <Highlighter action="underline" color="#50C878" playOnHover={true}>微服务架构</Highlighter>，
+                  擅长 <Highlighter action="highlight" color="#FFE5B4" playOnHover={true}>Spring Boot、Spring Cloud</Highlighter> 技术栈，
+                  拥有 <Highlighter action="underline" color="#FF6B6B" playOnHover={true}>高并发系统设计与优化</Highlighter> 经验，同时具备前端开发能力。
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3 text-sm text-gray-500">
+                <span>📍 江苏 · 可远程</span>
+                <span>⏱️ 求职意向：Java 后端开发工程师</span>
+                <span>📧 <a className="underline transition-colors hover:text-gray-900" href="mailto:501543470@qq.com">501543470@qq.com</a></span>
+                <span>📞 <a className="underline transition-colors hover:text-gray-900" href="tel:18115688557">181-1568-8557</a></span>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                {quickActions.map((action) => (
+                  <button
+                    key={action.label}
+                    onClick={() => handleAction(action.onClick)}
+                    className="rounded-full border border-gray-300 px-5 py-2 text-xs uppercase tracking-[0.2em] text-gray-600 transition-all duration-300 ease-in-out hover:scale-105 hover:border-gray-900 hover:bg-gray-900 hover:text-white hover:shadow-md"
+                  >
+                    {action.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 ease-in-out hover:shadow-lg hover:border-gray-300">
+              <h2 className="text-lg font-semibold text-gray-900">README</h2>
+              <p className="mt-2 text-sm text-gray-600">{readmeSummary.body}</p>
+              <ul className="mt-4 space-y-2 text-sm text-gray-600">
+                {readmeSummary.bullets.map((item) => (
+                  <li key={item} className="flex items-start gap-2 transition-colors hover:text-gray-900">
+                    <span className="mt-1 inline-block size-1.5 rounded-full bg-gray-900" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="rounded-3xl border border-gray-200 bg-white p-10 shadow-sm transition-all duration-300 ease-in-out hover:shadow-lg">
+          <h2 className="text-2xl font-semibold">核心技能</h2>
+          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {skills.map((skill) => (
+              <div
+                key={skill.name}
+                className="rounded-2xl border border-gray-100 bg-gray-50 p-6 shadow-inner transition-all duration-300 ease-in-out hover:border-gray-200 hover:bg-white hover:shadow-lg cursor-pointer"
+              >
+                <h3 className="text-lg font-semibold text-gray-900 transition-colors hover:text-gray-700">
+                  {skill.name}
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-gray-600">{skill.items.join(" · ")}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="rounded-3xl border border-gray-200 bg-white p-10 shadow-sm transition-all duration-300 ease-in-out hover:shadow-lg">
+          <h2 className="text-2xl font-semibold">项目经历</h2>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            {projects.map((project) => (
+              <article
+                key={project.title}
+                className="flex h-full flex-col gap-4 rounded-2xl border border-gray-100 bg-gray-50 p-6 shadow-inner transition-all duration-300 ease-in-out hover:border-gray-200 hover:bg-white hover:shadow-xl cursor-pointer"
+              >
+                <header className="flex items-start justify-between gap-3">
+                  <h3 className="text-lg font-semibold text-gray-900 transition-colors hover:text-gray-700">
+                    <Highlighter action="highlight" color={project.highlightColor} playOnHover={true}>
+                      {project.title}
+                    </Highlighter>
+                  </h3>
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-xs uppercase tracking-[0.2em] text-gray-500 transition-all duration-300 ease-in-out hover:scale-110 hover:text-gray-900 hover:underline"
+                  >
+                    查看项目
+                  </a>
+                </header>
+                <p className="flex-1 text-sm leading-6 text-gray-600">{project.description}</p>
+                <ul className="space-y-2 text-sm text-gray-600">
+                  {project.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2 transition-colors hover:text-gray-900">
+                      <span className="mt-1 inline-block size-1.5 rounded-full bg-gray-900 transition-transform hover:scale-125" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="rounded-3xl border border-gray-200 bg-white p-10 shadow-sm transition-all duration-300 ease-in-out hover:shadow-lg">
+          <h2 className="text-2xl font-semibold">工作 / 实践经历</h2>
+          <div className="mt-6 space-y-6">
+            {experience.map((item) => (
+              <article
+                key={item.role}
+                className="rounded-2xl border border-gray-100 bg-gray-50 p-6 shadow-inner transition-all duration-300 ease-in-out hover:border-gray-200 hover:bg-white hover:shadow-lg cursor-pointer"
+              >
+                <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-900 transition-colors hover:text-gray-700">
+                      <Highlighter action="box" color={item.highlightColor} strokeWidth={2} playOnHover={true}>
+                        {item.role}
+                      </Highlighter>
+                    </h3>
+                    <p className="text-sm text-gray-500 transition-colors hover:text-gray-700">{item.company}</p>
+                  </div>
+                  <span className="text-xs uppercase tracking-[0.25em] text-gray-500 transition-colors hover:text-gray-700">
+                    {item.period}
+                  </span>
+                </div>
+                <ul className="mt-4 space-y-2 text-sm leading-6 text-gray-600">
+                  {item.details.map((detail) => (
+                    <li key={detail} className="flex items-start gap-2 transition-colors hover:text-gray-900">
+                      <span className="mt-1 inline-block size-1.5 rounded-full bg-gray-900 transition-transform hover:scale-125" />
+                      <span>{detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <footer className="rounded-3xl border border-gray-200 bg-white p-10 text-sm text-gray-500 shadow-sm transition-all duration-300 ease-in-out hover:shadow-md hover:border-gray-300">
+          <p className="transition-colors hover:text-gray-700">仅为演示版本，网站仅仅处于测试阶段，ai写的可能会有错误。</p>
+        </footer>
+      </main>
+    </div>
+  )
+}
