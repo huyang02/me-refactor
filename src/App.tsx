@@ -172,9 +172,9 @@ const features = [
   },
   {
     Icon: ColorfulGlobeIcon,
-    name: "Multilingual",
-    description: "Supports 100+ languages and counting.",
-    href: "/multilingual",
+    name: "Doraemon",
+    description: "What's troubling you?",
+    href: "/Doraemon",
     cta: "Learn more",
     background: <img className="absolute -top-20 -right-20 opacity-60" />,
     className: "lg:col-start-1 lg:col-end-2 lg:row-start-3 lg:row-end-4",
