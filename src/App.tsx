@@ -19,9 +19,9 @@ import { OrbitingCirclesDemo } from "@/components/orbiting-circles-demo"
 import ResumePage from "@/pages/ResumePage"
 import HoverPage from "@/pages/HoverPage"
 import FancyPage from "@/pages/FancyPage"
-import MultilingualPage from "@/pages/MultilingualPage"
 import CalendarPage from "@/pages/CalendarPage"
 import NotificationsPage from "@/pages/NotificationsPage"
+import DoraemonApp from "@/DoraePages/index"
 
 import image1 from './assets/img/1.jpeg'
 import image2 from './assets/img/2.jpeg'
@@ -216,7 +216,7 @@ export function BentoDemo() {
 export function MeteorDemo() {
   return (
     <div className="relative flex min-h-[300px] h-[50vh] w-full flex-col items-center justify-center overflow-hidden rounded-lg">
-        <div className="absolute left-2 top-1 z-10">
+      <div className="absolute left-2 top-1 z-10">
         <AnimatedThemeToggler />
       </div>
       <Meteors number={30} />
@@ -243,8 +243,8 @@ export type IconProps = React.HTMLAttributes<SVGElement>
 
 export function DockDemo() {
 
-    const handlePhoneClick = () => {
-     const phoneNumber = "18115688557" // 替换成你的电话号码
+  const handlePhoneClick = () => {
+    const phoneNumber = "18115688557" // 替换成你的电话号码
     navigator.clipboard.writeText(phoneNumber)
       .then(() => {
         // 原生浏览器提示（无依赖）
@@ -260,7 +260,7 @@ export function DockDemo() {
         tempDiv.style.borderRadius = '4px';
         tempDiv.style.zIndex = '9999';
         document.body.appendChild(tempDiv);
-        
+
         // 3秒后自动消失
         setTimeout(() => {
           tempDiv.style.opacity = '0';
@@ -276,9 +276,9 @@ export function DockDemo() {
 
   // 邮件点击跳转邮件客户端
   const handleEmailClick = () => {
-    
-  // 尝试打开邮件客户端
-   window.location.href = 'https://mail.qq.com/cgi-bin/loginpage?uin=501543470'
+
+    // 尝试打开邮件客户端
+    window.location.href = 'https://mail.qq.com/cgi-bin/loginpage?uin=501543470'
   }
 
   // 博客点击跳转链接
@@ -300,11 +300,11 @@ export function DockDemo() {
     <div className="relative">
       <Dock iconMagnification={60} iconDistance={100}>
         <DockIcon className="bg-black/10 dark:bg-white/10"
-         onClick={handlePhoneClick}>
+          onClick={handlePhoneClick}>
           <Icons.phone className="size-full" />
         </DockIcon>
         <DockIcon className="bg-black/10 dark:bg-white/10"
-        onClick={handleEmailClick}>
+          onClick={handleEmailClick}>
           <Icons.email className="size-full" />
         </DockIcon>
 
@@ -321,11 +321,11 @@ export function DockDemo() {
 
 
         <DockIcon className="bg-black/10 dark:bg-white/10"
-        onClick={handleGithubClick}>
+          onClick={handleGithubClick}>
           <Icons.gitHub className="size-full" />
         </DockIcon>
         <DockIcon className="bg-black/10 dark:bg-white/10"
-        onClick={handleXClick}>
+          onClick={handleXClick}>
           <Icons.x className="size-full" />
         </DockIcon>
       </Dock>
@@ -335,7 +335,7 @@ export function DockDemo() {
 // 图标组件集合
 const Icons = {
   // 电话图标
-   phone: (props: IconProps) => (
+  phone: (props: IconProps) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
     </svg>
@@ -347,18 +347,18 @@ const Icons = {
     </svg>
   ),
   // 博客图标（简洁文章样式）
-blog: (props: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-    {/* 文章主体 */}
-    <rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" strokeWidth="2" />
-    {/* 文章线条 */}
-    <line x1="8" y1="8" x2="16" y2="8" stroke="currentColor" strokeWidth="2" />
-    <line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" strokeWidth="2" />
-    <line x1="8" y1="16" x2="12" y2="16" stroke="currentColor" strokeWidth="2" />
-    {/* 链接符号（表示博客可访问） */}
-    <path d="M18 2v6h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-  </svg>
-),
+  blog: (props: IconProps) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      {/* 文章主体 */}
+      <rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" strokeWidth="2" />
+      {/* 文章线条 */}
+      <line x1="8" y1="8" x2="16" y2="8" stroke="currentColor" strokeWidth="2" />
+      <line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" strokeWidth="2" />
+      <line x1="8" y1="16" x2="12" y2="16" stroke="currentColor" strokeWidth="2" />
+      {/* 链接符号（表示博客可访问） */}
+      <path d="M18 2v6h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  ),
   // GitHub 图标（优化简洁版）
   gitHub: (props: IconProps) => (
     <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -495,7 +495,7 @@ export function MainApp() {
     const style = document.createElement('style');
     style.textContent = `* { cursor: none !important; }`;
     document.head.appendChild(style);
-    
+
     // 组件卸载时移除样式
     return () => {
       document.head.removeChild(style);
@@ -503,12 +503,12 @@ export function MainApp() {
   }, []);
 
   return (
-   <div className="w-full mx-auto py-4 px-4">
+    <div className="w-full mx-auto py-4 px-4">
       {/* <AnimatedThemeToggler /> */}
       {/* 主题动画切换 */}
       <MeteorDemo />
       {/* 流行效果 */}
-      <DockDemo/>
+      <DockDemo />
       {/* 按钮效果 */}
       {/* <h2 className="text-2xl font-bold mb-6 text-center" >Marquee 网页施工中。。。</h2> */}
       <MarqueeDemo />
@@ -546,14 +546,14 @@ const App = () => {
     if (routePath === "/fancy") {
       return <FancyPage />
     }
-    if (routePath === "/multilingual") {
-      return <MultilingualPage />
-    }
     if (routePath === "/calendar") {
       return <CalendarPage />
     }
     if (routePath === "/notifications") {
       return <NotificationsPage />
+    }
+    if (routePath === "/Doraemon") {
+      return <DoraemonApp />
     }
   }
   return <MainApp />

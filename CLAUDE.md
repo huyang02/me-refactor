@@ -61,6 +61,262 @@ magic/
 
 ```
 
+## DoraePages 模块 - 哆啦A梦解忧百宝袋应用
+
+`DoraePages` 是一个独立的应用模块，实现了一个基于 Gemini AI 的成长型陪伴应用。用户可以向哆啦A梦倾诉烦恼，AI 会像哆啦A梦一样从百宝袋中拿出道具来帮助用户解决问题。
+
+### 目录结构
+
+```
+src/DoraePages/
+├── index.tsx               # 主应用入口，路由管理
+├── Doraemon.tsx            # 原型应用（旧版本，包含所有功能）
+├── LoginPage.tsx           # 登录/注册页面
+├── HomePage.tsx            # 主页 - 提交烦恼
+├── ResultPage.tsx          # 结果页 - 展示AI推荐的道具
+├── HistoryPage.tsx         # 历史记录页
+├── CollectionPage.tsx      # 道具图鉴页
+├── api.ts                  # API 服务层
+└── types.ts                # TypeScript 类型定义
+```
+
+### 页面功能详解
+
+#### 1. **index.tsx** - 主应用入口和路由管理
+**作用**: 
+- 整个应用的主入口组件，管理全局状态和页面路由
+- 处理用户登录状态检查和持久化
+- 管理页面导航逻辑（登录、主页、结果页、历史、收藏）
+
+**核心功能**:
+- 用户身份验证和会话管理
+- 页面类型切换（`PageType`: `'login' | 'home' | 'result' | 'history' | 'collection'`）
+- 登录/登出处理
+- 展示底部导航栏（仅登录后可见）
+
+**状态管理**:
+```typescript
+- user: User | null          // 当前用户信息
+- authToken: string          // JWT 认证令牌
+- currentPage: PageType      // 当前页面类型
+- currentGadget: Gadget      // 当前推荐的道具
+- currentWorry: string       // 当前提交的烦恼
+- currentRecordId: string    // 当前记录ID
+```
+
+---
+
+#### 2. **LoginPage.tsx** - 登录/注册页面
+**作用**: 
+- 应用的欢迎页面，提供用户登录和自动注册功能
+- 展示哆啦A梦的头像和铃铛装饰元素
+
+**核心功能**:
+- 用户名输入 + 表单验证
+- 调用 `/auth/login` API
+- 自动保存 token 和用户信息到 localStorage
+- 首次使用自动注册新用户
+
+**UI 特色**:
+- 渐变蓝色背景 + 旋转圆圈装饰
+- DoraemonHead 组件 (大号)
+- Bell 组件 (铃铛)
+- 响应式卡片布局
+
+---
+
+#### 3. **HomePage.tsx** - 主页/烦恼提交页面
+**作用**: 
+- 用户提交烦恼的主要交互界面
+- 欢迎用户并引导输入
+
+**核心功能**:
+- 多行文本输入框 (textarea)，用于描述烦恼
+- 调用 `submitWorry(content)` API
+- 提交成功后触发 `onWorrySubmitted` 回调，跳转到结果页面
+- 消耗铜锣烧提示
+
+**UI 特色**:
+- 对话气泡样式的欢迎语
+- 带占位符提示的大型文本输入区域
+- 「召唤道具」按钮 + 加载动画
+
+---
+
+#### 4. **ResultPage.tsx** - 道具展示结果页
+**作用**: 
+- 展示 AI 推荐的道具详情
+- 提供更换道具和语音播放功能
+
+**核心功能**:
+- 展示道具卡片：emoji、名称、描述、类型
+- 展示哆啦A梦的对话（dialogue）
+- **更换道具**: 调用 `regenerateGadget(recordId)` API 获取新道具
+- **语音播放**: 调用 `generateTTS(dialogue)` API 生成并播放哆啦A梦的语音
+- 返回主页按钮
+
+**UI 特色**:
+- 大型道具卡片（emoji + 描述）
+- 对话气泡展示 AI 生成的解决方案
+- 语音播放/停止按钮
+- 更换道具动画效果
+
+**交互流程**:
+```
+用户提交烦恼 → AI 推荐道具 → 展示在此页
+   ↓
+可选：更换道具 / 播放语音 / 返回主页
+```
+
+---
+
+#### 5. **HistoryPage.tsx** - 历史记录页面
+**作用**: 
+- 查看用户的所有历史烦恼和对应的道具推荐
+- 管理历史记录（删除）
+- 生成周报总结
+
+**核心功能**:
+- 调用 `getWorryHistory(page, pageSize)` API 加载历史列表
+- 显示每条记录的：日期、烦恼内容、道具信息
+- **删除记录**: 调用 `deleteWorry(recordId)` API
+- **生成周报**: 调用 `generateWeeklyReport()` API，AI 总结用户一周的烦恼和成长
+
+**UI 特色**:
+- 时间线样式的历史记录列表
+- 道具卡片小型版展示
+- 周报生成按钮 + 周报内容展示弹窗
+
+---
+
+#### 6. **CollectionPage.tsx** - 道具图鉴/收藏页面
+**作用**: 
+- 展示用户已解锁的所有道具图鉴
+- 提供道具详情查看
+
+**核心功能**:
+- 调用 `getGadgetCollection()` API 获取道具列表
+- 显示已解锁道具数量 / 总道具数量
+- 点击道具卡片查看详细信息（弹窗）
+
+**UI 特色**:
+- 网格布局展示道具卡片
+- 每个道具显示：emoji、名称、类型、首次获得时间
+- 详情弹窗展示完整描述
+
+---
+
+#### 7. **Doraemon.tsx** - 原型应用（旧版本）
+**作用**: 
+- 这是重构前的单页面原型应用，包含所有功能在一个文件中
+- 仅作为参考，不在新版应用中使用
+
+**包含功能**:
+- 登录/登出
+- 提交烦恼
+- 查看历史
+- 道具图鉴
+- 语音播放
+- 周报生成
+
+**注**: 新版应用已将这些功能拆分到独立的页面组件中。
+
+---
+
+### API 服务层 (api.ts)
+
+提供统一的后端 API 调用接口：
+
+| API 方法 | 功能 | 端点 |
+|---------|------|------|
+| `login(username)` | 用户登录/注册 | `POST /auth/login` |
+| `logout()` | 退出登录 | `POST /auth/logout` |
+| `submitWorry(content, forceGadgetName?)` | 提交烦恼，获取道具推荐 | `POST /worries` |
+| `regenerateGadget(recordId)` | 更换道具 | `POST /worries/:id/regenerate` |
+| `getWorryHistory(page, pageSize, gadgetName?)` | 获取历史记录 | `GET /worries` |
+| `deleteWorry(recordId)` | 删除历史记录 | `DELETE /worries/:id` |
+| `getGadgetCollection()` | 获取道具图鉴 | `GET /gadgets/collection` |
+| `generateTTS(text)` | 生成语音 | `POST /tts/generate` |
+| `generateWeeklyReport()` | 生成AI周报 | `POST /reports/weekly` |
+
+**配置**:
+- Base URL: `https://api.doraemon-pocket.com/v1`
+- 认证方式: Bearer Token (JWT)
+- Token 存储: localStorage
+
+---
+
+### 类型定义 (types.ts)
+
+核心数据结构：
+
+```typescript
+// 道具
+interface Gadget {
+    name: string;              // 道具名称
+    emoji: string;             // 道具图标
+    description: string;       // 道具描述
+    dialogue: string;          // 哆啦A梦的对话
+    type: string;              // 道具类型（学习、交通、生活等）
+    color: string;             // 卡片背景色
+    firstObtainedAt?: string;  // 首次获得时间
+}
+
+// 历史记录
+interface HistoryRecord {
+    id: string;
+    date: string;
+    worry: string;             // 用户的烦恼
+    gadget: Gadget;            // AI推荐的道具
+    createTime?: string;
+}
+
+// 用户
+interface User {
+    id: string;
+    nickname: string;          // 用户昵称
+    dorayakiCount: number;     // 铜锣烧余额
+    role: string;
+}
+```
+
+---
+
+### 应用流程图
+
+```
+1. 用户访问应用
+   ↓
+2. LoginPage - 输入用户名登录/注册
+   ↓
+3. HomePage - 提交烦恼
+   ↓
+4. AI 处理 (Gemini API)
+   ↓
+5. ResultPage - 展示推荐道具
+   ├─ 播放语音
+   ├─ 更换道具
+   └─ 返回主页
+   
+侧边功能:
+- HistoryPage - 查看历史 + 生成周报
+- CollectionPage - 查看道具图鉴
+- 退出登录
+```
+
+---
+
+### 技术亮点
+
+1. **AI 集成**: 使用 Gemini API 实现道具推荐和周报生成
+2. **语音合成**: TTS API 生成哆啦A梦语音
+3. **状态管理**: 使用 React Hooks 管理页面状态和导航
+4. **类型安全**: 完整的 TypeScript 类型定义
+5. **API 抽象**: 统一的 API 服务层，支持认证和错误处理
+6. **用户体验**: 加载状态、错误提示、动画效果
+
+---
+
 ## 核心功能模块
 
 ### 1. 主页展示 (App.tsx)
