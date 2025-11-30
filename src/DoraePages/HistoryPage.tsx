@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, Trash2, FileText, Loader } from 'lucide-react';
 import { getWorryHistory, deleteWorry, generateWeeklyReport } from './api';
+import { DoraeModal } from '../components/Dorae/check';
 import type { HistoryRecord } from './types';
 
 const HistoryPage: React.FC = () => {
@@ -10,6 +11,7 @@ const HistoryPage: React.FC = () => {
     const [isGeneratingReport, setIsGeneratingReport] = useState(false);
     const [page, setPage] = useState(1);
     const [total, setTotal] = useState(0);
+    const [deleteModal, setDeleteModal] = useState<string | null>(null);
 
     useEffect(() => {
         loadHistory();
@@ -31,16 +33,22 @@ const HistoryPage: React.FC = () => {
     };
 
     const handleDelete = async (id: string) => {
-        if (!confirm('确定要删除这条记录吗？')) return;
+        setDeleteModal(id);
+    };
+
+    const confirmDelete = async () => {
+        if (!deleteModal) return;
 
         try {
-            const response = await deleteWorry(id);
+            const response = await deleteWorry(deleteModal);
             if (response.code === 200) {
-                setHistory(prev => prev.filter(item => item.id !== id));
+                setHistory(prev => prev.filter(item => item.id !== deleteModal));
             }
         } catch (err) {
             console.error('Delete error:', err);
-            alert('删除失败，请重试');
+            // 删除失败可以通过弹窗提示
+        } finally {
+            setDeleteModal(null);
         }
     };
 
@@ -123,33 +131,45 @@ const HistoryPage: React.FC = () => {
                         {history.map((record) => (
                             <div
                                 key={record.id}
-                                className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all border border-gray-100 relative group"
+                                className="p-6 rounded-2xl cursor-pointer select-none transition-all duration-500 hover:scale-105 active:scale-95 active:rotate-[1.7deg]"
+                                style={{
+                                    background: 'rgba(224, 242, 254, 0.58)',
+                                    border: '1px solid white',
+                                    boxShadow: '12px 17px 51px rgba(0, 150, 225, 0.22)',
+                                    backdropFilter: 'blur(6px)'
+                                }}
+                                onMouseEnter={(e) => {
+                                    e.currentTarget.style.border = '1px solid #0096E1';
+                                    e.currentTarget.style.boxShadow = '12px 17px 51px rgba(0, 150, 225, 0.35)';
+                                }}
+                                onMouseLeave={(e) => {
+                                    e.currentTarget.style.border = '1px solid white';
+                                    e.currentTarget.style.boxShadow = '12px 17px 51px rgba(0, 150, 225, 0.22)';
+                                }}
                             >
-                                <div className="absolute left-6 top-0 bottom-0 w-[3px] bg-blue-100 -z-10"></div>
-
                                 <div className="flex flex-col md:flex-row justify-between items-start gap-4 mb-4">
-                                    <span className="text-sm font-bold text-[#0096E1] bg-blue-50 px-3 py-1.5 rounded-lg">
+                                    <span className="text-sm font-bold text-[#0096E1] bg-white/70 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-blue-200">
                                         📅 {record.date}
                                     </span>
                                     <button
                                         onClick={() => handleDelete(record.id)}
-                                        className="text-gray-300 hover:text-red-500 transition-colors p-2 rounded-lg hover:bg-red-50"
+                                        className="text-gray-400 hover:text-red-500 transition-colors p-2 rounded-lg hover:bg-white/50"
                                     >
                                         <Trash2 size={18} />
                                     </button>
                                 </div>
 
-                                <p className="text-gray-600 mb-4 italic text-lg leading-relaxed">
+                                <p className="text-gray-700 mb-4 italic text-lg leading-relaxed font-medium">
                                     "{record.worry}"
                                 </p>
 
-                                <div className="flex items-center gap-4 bg-gradient-to-r from-yellow-50 to-orange-50 p-4 rounded-xl border border-yellow-100">
+                                <div className="flex items-center gap-4 bg-white/70 backdrop-blur-sm p-4 rounded-xl border border-blue-100">
                                     <div className="text-5xl flex-shrink-0">{record.gadget.emoji}</div>
                                     <div className="flex-1">
-                                        <div className="font-bold text-gray-800 text-lg mb-1">
+                                        <div className="font-bold text-[#0096E1] text-lg mb-1">
                                             {record.gadget.name}
                                         </div>
-                                        <div className="text-sm text-gray-500 flex items-center gap-2 mb-2">
+                                        <div className="text-sm text-blue-500 flex items-center gap-2 mb-2">
                                             <Sparkles size={12} />
                                             <span>AI 推荐 · {record.gadget.type}</span>
                                         </div>
@@ -184,6 +204,18 @@ const HistoryPage: React.FC = () => {
                     </>
                 )}
             </div>
+
+            {/* 删除确认弹窗 */}
+            <DoraeModal
+                isOpen={deleteModal !== null}
+                onClose={() => setDeleteModal(null)}
+                title="确认删除"
+                message="确定要删除这条烦恼记录吗？删除后将无法恢复哦！"
+                type="confirm"
+                onConfirm={confirmDelete}
+                confirmText="确定删除"
+                cancelText="取消"
+            />
         </div>
     );
 };

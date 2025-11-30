@@ -41,6 +41,7 @@ export interface WorryResponse {
     worryContent: string;
     createTime: string;
     gadget: Gadget;
+    userDorayakiCount?: number;
 }
 
 export interface HistoryListResponse {

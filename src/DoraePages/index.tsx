@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { LogOut, Home as HomeIcon, History, Grid, Sparkles } from 'lucide-react';
 import LoginPage from './LoginPage';
-import HomePage from './HomePage';
+import HomePage from './HomePage.tsx';
 import HistoryPage from './HistoryPage';
 import CollectionPage from './CollectionPage';
 import ResultPage from './ResultPage';
 import { logout } from './api';
+import { DoraeModal } from '../components/Dorae/check';
 import type { User, Gadget } from './types';
 
 type PageType = 'home' | 'history' | 'collection' | 'result';
@@ -16,6 +17,7 @@ const DoraemonApp: React.FC = () => {
     const [currentGadget, setCurrentGadget] = useState<Gadget | null>(null);
     const [currentWorry, setCurrentWorry] = useState<string>('');
     const [recordId, setRecordId] = useState<string>('');
+    const [showLogoutModal, setShowLogoutModal] = useState(false);
 
     // 初始化：检查本地存储
     useEffect(() => {
@@ -38,8 +40,10 @@ const DoraemonApp: React.FC = () => {
     };
 
     const handleLogout = async () => {
-        if (!confirm('确定要退出登录吗？')) return;
+        setShowLogoutModal(true);
+    };
 
+    const confirmLogout = async () => {
         try {
             await logout();
         } catch (err) {
@@ -57,6 +61,13 @@ const DoraemonApp: React.FC = () => {
         setCurrentWorry(worry);
         setRecordId(recId || '');
         setCurrentPage('result');
+    };
+
+    const handleUpdateUser = (updatedUser: Partial<User>) => {
+        const newUser = { ...user, ...updatedUser };
+        setUser(newUser);
+        localStorage.setItem('doraemon_user', JSON.stringify(newUser));
+        console.log('用户状态已更新:', newUser);
     };
 
     const handleBackHome = () => {
@@ -87,7 +98,7 @@ const DoraemonApp: React.FC = () => {
                                 </h1>
                                 <p className="text-xs text-gray-400 flex items-center gap-1">
                                     <Sparkles size={10} className="text-yellow-400" />
-                                    Powered by Gemini AI
+                                    Designed by Young
                                 </p>
                             </div>
                         </div>
@@ -149,6 +160,7 @@ const DoraemonApp: React.FC = () => {
                     <HomePage
                         user={user}
                         onWorrySubmitted={handleWorrySubmitted}
+                        onUpdateUser={handleUpdateUser}
                     />
                 )}
                 {currentPage === 'history' && <HistoryPage />}
@@ -159,6 +171,7 @@ const DoraemonApp: React.FC = () => {
                         worry={currentWorry}
                         recordId={recordId}
                         onBackHome={handleBackHome}
+                        onUpdateUser={handleUpdateUser}
                     />
                 )}
             </main>
@@ -207,6 +220,18 @@ const DoraemonApp: React.FC = () => {
 
             {/* 底部占位 (仅移动端显示) */}
             {currentPage !== 'result' && <div className="h-20 md:hidden"></div>}
+
+            {/* 登出确认弹窗 */}
+            <DoraeModal
+                isOpen={showLogoutModal}
+                onClose={() => setShowLogoutModal(false)}
+                title="确认退出"
+                message="确定要退出登录吗？退出后需要重新登录才能使用哆啦A梦的百宝袋哦！"
+                type="confirm"
+                onConfirm={confirmLogout}
+                confirmText="确定退出"
+                cancelText="取消"
+            />
         </div>
     );
 };
