@@ -34,7 +34,7 @@ const DoraemonApp: React.FC = () => {
         }
     }, []);
 
-    const handleLogin = (newUser: User, token: string) => {
+    const handleLogin = (newUser: User, _token: string) => {
         setUser(newUser);
         setCurrentPage('home');
     };
@@ -64,6 +64,7 @@ const DoraemonApp: React.FC = () => {
     };
 
     const handleUpdateUser = (updatedUser: Partial<User>) => {
+        if (!user) return;
         const newUser = { ...user, ...updatedUser };
         setUser(newUser);
         localStorage.setItem('doraemon_user', JSON.stringify(newUser));

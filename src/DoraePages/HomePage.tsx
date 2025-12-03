@@ -28,15 +28,13 @@ const HomePage: React.FC<HomePageProps> = ({ user, onWorrySubmitted, onUpdateUse
             const response = await submitWorry(worryInput.trim());
             if (response.code === 200) {
                 // 提交成功，使用后端返回的最新铜锣烧数量
-                console.log('后端返回的数据:', response.data);
-
-                // 如果后端返回了最新的铜锣烧数量，直接更新状态
                 if (response.data.userDorayakiCount !== undefined) {
                     onUpdateUser({ dorayakiCount: response.data.userDorayakiCount });
-                    console.log('铜锣烧数量已更新:', response.data.userDorayakiCount);
                 }
 
-                onWorrySubmitted(response.data.gadget, worryInput);
+                // 保存并传递recordId（纯数字字符串）
+                const recordId = response.data.recordId;
+                onWorrySubmitted(response.data.gadget, worryInput, recordId);
                 setWorryInput('');
             } else if (response.code === 4003) {
                 // 铜锣烧不足的特殊处理

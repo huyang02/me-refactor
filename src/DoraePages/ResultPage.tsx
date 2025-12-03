@@ -1,6 +1,6 @@
-import React, { useState, useRef } from 'react';
-import { Sparkles, RefreshCw, Volume2, StopCircle, Loader, Home as HomeIcon } from 'lucide-react';
-import { regenerateGadget, generateTTS } from './api';
+import React, { useState } from 'react';
+import { Sparkles, RefreshCw, Loader, Home as HomeIcon } from 'lucide-react';
+import { regenerateGadget } from './api';
 import { DoraeModal } from '../components/Dorae/check';
 import type { Gadget, User } from './types';
 import DoraemonResultImg from '../assets/Doraepicture/Result.png';
@@ -35,16 +35,20 @@ const ResultPage: React.FC<ResultPageProps> = ({
 }) => {
     const [currentGadget, setCurrentGadget] = useState(gadget);
     const [isRegenerating, setIsRegenerating] = useState(false);
-    const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-    const [isGeneratingVoice, setIsGeneratingVoice] = useState(false);
-    const audioRef = useRef<HTMLAudioElement | null>(null);
     const [alertModal, setAlertModal] = useState<{ message: string; type: 'alert' | 'success' } | null>(null);
 
     const handleRegenerate = async () => {
-        if (!recordId) return;
+        if (!recordId) {
+            setAlertModal({ message: '无法更换道具：记录ID缺失', type: 'alert' });
+            return;
+        }
+
         setIsRegenerating(true);
+        setAlertModal({ message: '好吧，让我再找找...', type: 'success' });
+
         try {
             const response = await regenerateGadget(recordId);
+
             if (response.code === 200) {
                 setCurrentGadget(response.data.gadget);
                 onGadgetUpdated?.(response.data.gadget);
@@ -52,46 +56,20 @@ const ResultPage: React.FC<ResultPageProps> = ({
                 // 更换道具成功，如果后端返回了最新的铜锣烧数量，则更新
                 if (response.data.userDorayakiCount !== undefined) {
                     onUpdateUser({ dorayakiCount: response.data.userDorayakiCount });
-                    console.log('更换道具后铜锣烧数量:', response.data.userDorayakiCount);
                 }
+
+                setAlertModal({ message: '找到了！', type: 'success' });
+            } else {
+                setAlertModal({ message: `更换失败：${response.message || '未知错误'}`, type: 'alert' });
             }
         } catch (err) {
-            console.error('Regenerate error:', err);
-            setAlertModal({ message: '更换道具失败，请重试', type: 'alert' });
+            setAlertModal({ message: '网络错误，请检查后端服务', type: 'alert' });
         } finally {
             setIsRegenerating(false);
         }
     };
 
-    const handlePlayVoice = async () => {
-        if (isPlayingAudio) {
-            audioRef.current?.pause();
-            if (audioRef.current) {
-                audioRef.current.currentTime = 0;
-            }
-            setIsPlayingAudio(false);
-            return;
-        }
-
-        if (!currentGadget.dialogue) return;
-
-        setIsGeneratingVoice(true);
-        try {
-            const audioBlob = await generateTTS(currentGadget.dialogue);
-            const audioUrl = URL.createObjectURL(audioBlob);
-            const audio = new Audio(audioUrl);
-            audioRef.current = audio;
-            audio.onended = () => setIsPlayingAudio(false);
-            await audio.play();
-            setIsPlayingAudio(true);
-        } catch (err) {
-            console.error('TTS error:', err);
-            setAlertModal({ message: '语音生成失败，请重试', type: 'alert' });
-        } finally {
-            setIsGeneratingVoice(false);
-        }
-    };
-
+    
     return (
         <>
             <div className="max-w-6xl mx-auto">
@@ -148,33 +126,25 @@ const ResultPage: React.FC<ResultPageProps> = ({
                                     {currentGadget.dialogue}
                                 </p>
 
-                                {/* 语音按钮 */}
+                                {/* 更换道具按钮 */}
                                 <button
-                                    onClick={handlePlayVoice}
-                                    disabled={isGeneratingVoice}
-                                    className={`flex items-center gap-2 text-sm font-bold px-4 py-2.5 rounded-lg transition-all ${isPlayingAudio
-                                        ? 'bg-red-100 text-red-500 hover:bg-red-200'
-                                        : 'bg-blue-100 text-blue-500 hover:bg-blue-200'
-                                        } disabled:opacity-50 disabled:cursor-not-allowed`}
+                                    onClick={handleRegenerate}
+                                    disabled={isRegenerating}
+                                    className="flex items-center gap-2 text-sm font-bold px-4 py-2.5 rounded-lg bg-blue-100 text-blue-500 hover:bg-blue-200 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
-                                    {isGeneratingVoice ? (
+                                    {isRegenerating ? (
                                         <>
                                             <Loader size={16} className="animate-spin" />
-                                            <span>生成中...</span>
-                                        </>
-                                    ) : isPlayingAudio ? (
-                                        <>
-                                            <StopCircle size={16} />
-                                            <span>停止播放</span>
+                                            <span>更换中...</span>
                                         </>
                                     ) : (
                                         <>
-                                            <Volume2 size={16} />
-                                            <span>听哆啦A梦说</span>
+                                            <RefreshCw size={16} />
+                                            <span>だめ！</span>
                                         </>
                                     )}
                                 </button>
-                            </GlowCard>
+                                                            </GlowCard>
                         </div>
                     </div>
 
@@ -191,26 +161,6 @@ const ResultPage: React.FC<ResultPageProps> = ({
 
                     {/* 操作按钮 */}
                     <div className="grid grid-cols-1 gap-4 pt-4">
-                        {recordId && (
-                            <button
-                                onClick={handleRegenerate}
-                                disabled={isRegenerating}
-                                className="w-full bg-[#D91E18] text-white font-bold py-4 rounded-xl shadow-[0_4px_0_rgb(150,0,0)] hover:translate-y-[-2px] hover:shadow-[0_6px_0_rgb(150,0,0)] active:translate-y-[4px] active:shadow-none transition-all flex items-center justify-center gap-2 text-lg disabled:opacity-50 disabled:cursor-not-allowed"
-                            >
-                                {isRegenerating ? (
-                                    <>
-                                        <Loader size={20} className="animate-spin" />
-                                        <span>正在翻找百宝袋...</span>
-                                    </>
-                                ) : (
-                                    <>
-                                        <RefreshCw size={20} />
-                                        <span>这个道具不行，换一个！</span>
-                                    </>
-                                )}
-                            </button>
-                        )}
-
                         <button
                             onClick={onBackHome}
                             className="w-full bg-white text-gray-700 border-2 border-gray-200 font-bold py-4 rounded-xl hover:bg-gray-50 hover:border-gray-300 transition-all flex items-center justify-center gap-2 text-lg"

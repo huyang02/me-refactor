@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, Trash2, FileText, Loader } from 'lucide-react';
-import { getWorryHistory, deleteWorry, generateWeeklyReport } from './api';
+import { Sparkles, Trash2, FileText, Loader, Edit } from 'lucide-react';
+import { getWorryHistory, deleteWorry, generateWeeklyReport, searchGadgetUsage, updateWorryRecord } from './api';
 import { DoraeModal } from '../components/Dorae/check';
+import UpdateWorryRecord from '../components/Dorae/UpdateWorryRecord';
+import SearchInput from '../components/Dorae/search';
 import type { HistoryRecord } from './types';
 
 const HistoryPage: React.FC = () => {
@@ -12,15 +14,30 @@ const HistoryPage: React.FC = () => {
     const [page, setPage] = useState(1);
     const [total, setTotal] = useState(0);
     const [deleteModal, setDeleteModal] = useState<string | null>(null);
+    const [searchKeyword, setSearchKeyword] = useState('');
+    const [editingRecord, setEditingRecord] = useState<HistoryRecord | null>(null);
+    const [isUpdating, setIsUpdating] = useState(false);
 
     useEffect(() => {
+        // 当搜索关键词变化时，重置到第一页
+        if (searchKeyword.trim()) {
+            setPage(1);
+        }
         loadHistory();
-    }, [page]);
+    }, [page, searchKeyword]);
 
     const loadHistory = async () => {
         setIsLoading(true);
         try {
-            const response = await getWorryHistory(page, 20);
+            let response;
+            if (searchKeyword.trim()) {
+                // 如果有搜索关键词，使用搜索API
+                response = await searchGadgetUsage(searchKeyword.trim(), page, 20);
+            } else {
+                // 否则使用普通的获取历史记录API
+                response = await getWorryHistory(page, 20);
+            }
+
             if (response.code === 200) {
                 setHistory(response.data.list);
                 setTotal(response.data.total);
@@ -67,10 +84,44 @@ const HistoryPage: React.FC = () => {
         }
     };
 
+    const clearSearch = () => {
+        setSearchKeyword('');
+        setPage(1);
+    };
+
+    // 处理编辑烦恼
+    const handleEdit = (record: HistoryRecord) => {
+        setEditingRecord(record);
+    };
+
+    // 处理更新烦恼
+    const handleUpdateRecord = async (newContent: string) => {
+        if (!editingRecord) return;
+
+        setIsUpdating(true);
+        try {
+            const response = await updateWorryRecord(editingRecord.id, newContent);
+            if (response.code === 200) {
+                // 更新本地状态
+                setHistory(prev => prev.map(item =>
+                    item.id === editingRecord.id
+                        ? { ...item, worry: newContent }
+                        : item
+                ));
+                setEditingRecord(null);
+            }
+        } catch (err) {
+            console.error('Update worry error:', err);
+            alert('更新失败，请重试');
+        } finally {
+            setIsUpdating(false);
+        }
+    };
+
     return (
         <div className="max-w-6xl mx-auto">
             {/* 标题栏 */}
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+            <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-8">
                 <h2 className="text-3xl font-black text-gray-800 flex items-center gap-3">
                     <div className="w-12 h-12 bg-[#0096E1] rounded-full flex items-center justify-center">
                         <FileText className="text-white" size={24} />
@@ -78,24 +129,55 @@ const HistoryPage: React.FC = () => {
                     时光机记录
                 </h2>
 
-                <button
-                    onClick={handleGenerateReport}
-                    disabled={isGeneratingReport || history.length === 0}
-                    className="bg-indigo-500 text-white px-6 py-3 rounded-xl font-bold shadow-md hover:bg-indigo-600 active:scale-95 transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                    {isGeneratingReport ? (
-                        <>
-                            <Loader size={18} className="animate-spin" />
-                            <span>生成中...</span>
-                        </>
-                    ) : (
-                        <>
-                            <Sparkles size={18} />
-                            <span>生成成长周报</span>
-                        </>
-                    )}
-                </button>
+                <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
+                    {/* 3D搜索框 */}
+                    <SearchInput
+                        value={searchKeyword}
+                        onChange={setSearchKeyword}
+                        onClear={clearSearch}
+                        placeholder="搜索道具..."
+                    />
+
+                    <button
+                        onClick={handleGenerateReport}
+                        disabled={isGeneratingReport || history.length === 0}
+                        className="bg-indigo-500 text-white px-6 py-3 rounded-xl font-bold shadow-md hover:bg-indigo-600 active:scale-95 transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+                    >
+                        {isGeneratingReport ? (
+                            <>
+                                <Loader size={18} className="animate-spin" />
+                                <span>生成中...</span>
+                            </>
+                        ) : (
+                            <>
+                                <Sparkles size={18} />
+                                <span>生成成长周报</span>
+                            </>
+                        )}
+                    </button>
+                </div>
             </div>
+
+            {/* 搜索结果提示 */}
+            {searchKeyword.trim() && (
+                <div className="mb-6 bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                        <span className="text-[#0096E1] text-lg">🔍</span>
+                        <span className="text-blue-700">
+                            搜索关键词：<strong>"{searchKeyword}"</strong>
+                        </span>
+                        <span className="text-blue-600 text-sm">
+                            (找到 {history.length} 条记录)
+                        </span>
+                    </div>
+                    <button
+                        onClick={clearSearch}
+                        className="text-blue-600 hover:text-blue-800 transition-colors flex items-center gap-1 text-sm"
+                    >
+                        ✕ 清空搜索
+                    </button>
+                </div>
+            )}
 
             {/* 周报模态框 */}
             {reportModal && (
@@ -123,8 +205,15 @@ const HistoryPage: React.FC = () => {
                     </div>
                 ) : history.length === 0 ? (
                     <div className="text-center py-20 bg-white rounded-2xl shadow-sm">
-                        <div className="text-6xl mb-4">📝</div>
-                        <p className="text-gray-400 text-lg">还没有记录哦，快去和哆啦A梦聊聊吧！</p>
+                        <div className="text-6xl mb-4">
+                            {searchKeyword.trim() ? '🔍' : '📝'}
+                        </div>
+                        <p className="text-gray-400 text-lg">
+                            {searchKeyword.trim()
+                                ? `没有找到包含"${searchKeyword}"的内容，试试其他关键词吧！`
+                                : '还没有记录哦，快去和哆啦A梦聊聊吧！'
+                            }
+                        </p>
                     </div>
                 ) : (
                     <>
@@ -151,12 +240,26 @@ const HistoryPage: React.FC = () => {
                                     <span className="text-sm font-bold text-[#0096E1] bg-white/70 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-blue-200">
                                         📅 {record.date}
                                     </span>
-                                    <button
-                                        onClick={() => handleDelete(record.id)}
-                                        className="text-gray-400 hover:text-red-500 transition-colors p-2 rounded-lg hover:bg-white/50"
-                                    >
-                                        <Trash2 size={18} />
-                                    </button>
+                                    <div className="flex gap-2">
+                                        <button
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                e.preventDefault();
+                                                handleEdit(record);
+                                            }}
+                                            className="text-gray-400 hover:text-blue-500 transition-colors p-2 rounded-lg hover:bg-white/50"
+                                            title="编辑烦恼"
+                                        >
+                                            <Edit size={18} />
+                                        </button>
+                                        <button
+                                            onClick={() => handleDelete(record.id)}
+                                            className="text-gray-400 hover:text-red-500 transition-colors p-2 rounded-lg hover:bg-white/50"
+                                            title="删除记录"
+                                        >
+                                            <Trash2 size={18} />
+                                        </button>
+                                    </div>
                                 </div>
 
                                 <p className="text-gray-700 mb-4 italic text-lg leading-relaxed font-medium">
@@ -216,6 +319,17 @@ const HistoryPage: React.FC = () => {
                 confirmText="确定删除"
                 cancelText="取消"
             />
+
+            {/* 编辑烦恼模态框 */}
+            {editingRecord && (
+                <UpdateWorryRecord
+                    isOpen={editingRecord !== null}
+                    onClose={() => setEditingRecord(null)}
+                    onConfirm={handleUpdateRecord}
+                    originalContent={editingRecord.worry}
+                    isLoading={isUpdating}
+                />
+            )}
         </div>
     );
 };

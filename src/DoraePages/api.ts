@@ -99,24 +99,36 @@ export async function getGadgetCollection(): Promise<ApiResponse<GadgetCollectio
     return request<GadgetCollectionResponse>('/gadgets/collection');
 }
 
-// 生成语音
-export async function generateTTS(text: string): Promise<Blob> {
-    const token = getToken();
-    const response = await fetch(`${BASE_URL}/tts/generate`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            ...(token && { 'Authorization': `Bearer ${token}` }),
-        },
-        body: JSON.stringify({ text }),
+// 搜索道具使用情况
+export async function searchGadgetUsage(
+    keyword?: string,
+    page: number = 1,
+    pageSize: number = 20
+): Promise<ApiResponse<HistoryListResponse>> {
+    const params = new URLSearchParams({
+        page: page.toString(),
+        pageSize: pageSize.toString(),
     });
 
-    if (!response.ok) {
-        throw new Error(`TTS generation failed: ${response.status}`);
+    if (keyword && keyword.trim()) {
+        params.append('keyword', keyword.trim());
     }
 
-    return response.blob();
+    return request<HistoryListResponse>(`/worries/search?${params.toString()}`);
 }
+
+// 修改烦恼记录
+export async function updateWorryRecord(
+    recordId: string,
+    newContent: string
+): Promise<ApiResponse<WorryResponse>> {
+    return request<WorryResponse>(`/worries/${recordId}`, {
+        method: 'PUT',
+        body: JSON.stringify({ newContent }),
+    });
+}
+
+// 生成语音
 
 // 生成周报
 export async function generateWeeklyReport(): Promise<ApiResponse<{ reportContent: string; generatedAt: string }>> {
