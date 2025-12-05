@@ -1,5 +1,13 @@
 // API 服务层
-import type { ApiResponse, LoginResponse, WorryResponse, HistoryListResponse, GadgetCollectionResponse } from './types';
+import type {
+    ApiResponse,
+    LoginResponse,
+    WorryResponse,
+    HistoryListResponse,
+    GadgetCollectionResponse,
+    AdminGadget,
+    AdminGadgetStatsResponse
+} from './types';
 
 const BASE_URL = 'http://localhost:8080';
 
@@ -128,11 +136,161 @@ export async function updateWorryRecord(
     });
 }
 
+// ===== 管理员登录接口 =====
+
+// 管理员登录
+export async function adminLogin(username: string, password: string): Promise<ApiResponse<LoginResponse>> {
+    return request<LoginResponse>('/admin/login', {
+        method: 'POST',
+        body: JSON.stringify({ username, password }),
+    });
+}
+
+// 管理员登出
+export async function adminLogout(): Promise<ApiResponse<string>> {
+    return request<string>('/admin/logout', {
+        method: 'POST',
+    });
+}
+
 // 生成语音
 
 // 生成周报
 export async function generateWeeklyReport(): Promise<ApiResponse<{ reportContent: string; generatedAt: string }>> {
     return request<{ reportContent: string; generatedAt: string }>('/reports/weekly', {
         method: 'POST',
+    });
+}
+
+// ===== 管理员道具管理接口 =====
+
+// 获取所有道具
+export async function getAllGadgets(): Promise<ApiResponse<AdminGadget[]>> {
+    return request<AdminGadget[]>('/admin/gadgets');
+}
+
+// 根据ID获取道具
+export async function getGadgetById(id: number): Promise<ApiResponse<AdminGadget>> {
+    return request<AdminGadget>(`/admin/gadgets/${id}`);
+}
+
+// 分页查询道具
+export async function getGadgetsByPage(
+    name?: string,
+    type?: string
+): Promise<ApiResponse<AdminGadget[]>> {
+    const params = new URLSearchParams();
+
+    if (name) {
+        params.append('name', name);
+    }
+    if (type) {
+        params.append('type', type);
+    }
+
+    const queryString = params.toString();
+    const endpoint = queryString ? `/admin/gadgets/page?${queryString}` : '/admin/gadgets/page';
+
+    return request<AdminGadget[]>(endpoint);
+}
+
+// 根据类型查询道具
+export async function getGadgetsByType(type: string): Promise<ApiResponse<AdminGadget[]>> {
+    return request<AdminGadget[]>(`/admin/gadgets/type/${type}`);
+}
+
+// 新增道具
+export async function createGadget(gadget: Partial<AdminGadget>): Promise<ApiResponse<string>> {
+    return request<string>('/admin/gadgets', {
+        method: 'POST',
+        body: JSON.stringify(gadget),
+    });
+}
+
+// 更新道具
+export async function updateGadget(id: number, gadget: Partial<AdminGadget>): Promise<ApiResponse<string>> {
+    return request<string>(`/admin/gadgets/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify(gadget),
+    });
+}
+
+// 删除道具
+export async function deleteGadget(id: number): Promise<ApiResponse<string>> {
+    return request<string>(`/admin/gadgets/${id}`, {
+        method: 'DELETE',
+    });
+}
+
+// 批量删除道具
+export async function deleteGadgets(ids: number[]): Promise<ApiResponse<string>> {
+    return request<string>('/admin/gadgets', {
+        method: 'DELETE',
+        body: JSON.stringify(ids),
+    });
+}
+
+// 获取道具统计信息
+export async function getGadgetStatistics(): Promise<ApiResponse<AdminGadgetStatsResponse>> {
+    return request<AdminGadgetStatsResponse>('/admin/gadgets/statistics');
+}
+
+// 文件上传接口
+export async function uploadGadgetImage(file: File): Promise<ApiResponse<{
+    url: string;
+    fileName: string;
+    size: string;
+}>> {
+    const token = getToken();
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const response = await fetch(`${BASE_URL}/upload/gadget-image`, {
+        method: 'POST',
+        headers: {
+            ...(token && { 'Authorization': `Bearer ${token}` }),
+        },
+        body: formData,
+    });
+
+    if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    return response.json();
+}
+
+// 批量上传道具图片
+export async function uploadGadgetImages(files: File[]): Promise<ApiResponse<{
+    total: number;
+    successCount: number;
+    failCount: number;
+}>> {
+    const token = getToken();
+    const formData = new FormData();
+
+    files.forEach(file => {
+        formData.append('files', file);
+    });
+
+    const response = await fetch(`${BASE_URL}/upload/gadget-images`, {
+        method: 'POST',
+        headers: {
+            ...(token && { 'Authorization': `Bearer ${token}` }),
+        },
+        body: formData,
+    });
+
+    if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    return response.json();
+}
+
+// 删除文件
+export async function deleteFile(fileUrl: string): Promise<ApiResponse<null>> {
+    return request<null>(`/upload/file?url=${encodeURIComponent(fileUrl)}`, {
+        method: 'DELETE',
     });
 }

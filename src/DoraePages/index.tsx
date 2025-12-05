@@ -1,15 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { LogOut, Home as HomeIcon, History, Grid, Sparkles } from 'lucide-react';
+import { LogOut, Home as HomeIcon, History, Grid, Sparkles, Settings } from 'lucide-react';
 import LoginPage from './LoginPage';
 import HomePage from './HomePage.tsx';
 import HistoryPage from './HistoryPage';
 import CollectionPage from './CollectionPage';
 import ResultPage from './ResultPage';
+import AdminApp from './AdminApp';
 import { logout } from './api';
 import { DoraeModal } from '../components/Dorae/check';
 import type { User, Gadget } from './types';
 
-type PageType = 'home' | 'history' | 'collection' | 'result';
+type PageType = 'home' | 'history' | 'collection' | 'result' | 'admin';
 
 const DoraemonApp: React.FC = () => {
     const [user, setUser] = useState<User | null>(null);
@@ -77,6 +78,14 @@ const DoraemonApp: React.FC = () => {
         setCurrentWorry('');
     };
 
+    const handleGoToAdmin = () => {
+        setCurrentPage('admin');
+    };
+
+    const handleBackFromAdmin = () => {
+        setCurrentPage('home');
+    };
+
     // 未登录显示登录页面
     if (!user) {
         return <LoginPage onLogin={handleLogin} />;
@@ -127,6 +136,14 @@ const DoraemonApp: React.FC = () => {
                                 <Grid size={20} />
                                 图鉴
                             </button>
+                            <button
+                                onClick={handleGoToAdmin}
+                                className={`flex items-center gap-2 font-bold transition-colors ${currentPage === 'admin' ? 'text-[#0096E1]' : 'text-gray-500 hover:text-gray-800'}`}
+                                title="管理道具"
+                            >
+                                <Settings size={20} />
+                                管理
+                            </button>
                         </div>
 
                         {/* 用户信息 */}
@@ -162,6 +179,7 @@ const DoraemonApp: React.FC = () => {
                         user={user}
                         onWorrySubmitted={handleWorrySubmitted}
                         onUpdateUser={handleUpdateUser}
+                        onGoToAdmin={handleGoToAdmin}
                     />
                 )}
                 {currentPage === 'history' && <HistoryPage />}
@@ -175,10 +193,13 @@ const DoraemonApp: React.FC = () => {
                         onUpdateUser={handleUpdateUser}
                     />
                 )}
+                {currentPage === 'admin' && (
+                    <AdminApp />
+                )}
             </main>
 
             {/* 底部导航栏 (仅移动端显示) */}
-            {currentPage !== 'result' && (
+            {currentPage !== 'result' && currentPage !== 'admin' && (
                 <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-100 shadow-lg z-50">
                     <div className="max-w-7xl mx-auto px-6 py-4">
                         <div className="flex justify-around items-center">
@@ -214,13 +235,21 @@ const DoraemonApp: React.FC = () => {
                                 <Grid size={24} strokeWidth={currentPage === 'collection' ? 3 : 2} />
                                 <span className="text-xs font-bold">图鉴</span>
                             </button>
+
+                            <button
+                                onClick={handleGoToAdmin}
+                                className="flex flex-col items-center gap-1 transition-all text-gray-400 hover:text-gray-600"
+                            >
+                                <Settings size={24} strokeWidth={2} />
+                                <span className="text-xs font-bold">管理</span>
+                            </button>
                         </div>
                     </div>
                 </nav>
             )}
 
             {/* 底部占位 (仅移动端显示) */}
-            {currentPage !== 'result' && <div className="h-20 md:hidden"></div>}
+            {currentPage !== 'result' && currentPage !== 'admin' && <div className="h-20 md:hidden"></div>}
 
             {/* 登出确认弹窗 */}
             <DoraeModal
