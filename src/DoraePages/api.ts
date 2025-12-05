@@ -91,6 +91,15 @@ export async function logout(): Promise<ApiResponse<null>> {
     });
 }
 
+// ===== 用户铜锣烧管理接口 =====
+
+// 给自己增加铜锣烧
+export async function addDorayaki(count: number): Promise<ApiResponse<string>> {
+    return request<string>(`/user/dorayaki/add?count=${count}`, {
+        method: 'POST',
+    });
+}
+
 
 // 提交烦恼
 export async function submitWorry(

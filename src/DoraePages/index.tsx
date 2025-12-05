@@ -6,9 +6,10 @@ import HistoryPage from './HistoryPage';
 import CollectionPage from './CollectionPage';
 import ResultPage from './ResultPage';
 import AdminApp from './AdminApp';
-import { logout } from './api';
+import { logout, addDorayaki } from './api';
 import { DoraeModal } from '../components/Dorae/check';
 import type { User, Gadget } from './types';
+import HeaderImage from '../assets/Doraepicture/Header.png';
 
 type PageType = 'home' | 'history' | 'collection' | 'result' | 'admin';
 
@@ -20,17 +21,33 @@ const DoraemonApp: React.FC = () => {
     const [recordId, setRecordId] = useState<string>('');
     const [showLogoutModal, setShowLogoutModal] = useState(false);
 
+    // 铜锣烧奖励相关状态
+    const [isAddingDorayaki, setIsAddingDorayaki] = useState(false);
+    const [lastDorayakiTime, setLastDorayakiTime] = useState<number>(0);
+    const [showRewardModal, setShowRewardModal] = useState(false);
+    const [rewardMessage, setRewardMessage] = useState('');
+
+    // 常量配置
+    const COOLDOWN_TIME = 30 * 60 * 1000; // 30分钟冷却时间
+    const DORAYAKI_REWARD = 3; // 每次奖励3个铜锣烧
+
     // 初始化：检查本地存储
     useEffect(() => {
         const savedUser = localStorage.getItem('doraemon_user');
         const savedToken = localStorage.getItem('doraemon_token');
+        const savedLastDorayakiTime = localStorage.getItem('doraemon_last_reward');
+
         if (savedUser && savedToken) {
             try {
                 setUser(JSON.parse(savedUser));
+                if (savedLastDorayakiTime) {
+                    setLastDorayakiTime(parseInt(savedLastDorayakiTime, 10));
+                }
             } catch (err) {
                 console.error('Parse user error:', err);
                 localStorage.removeItem('doraemon_user');
                 localStorage.removeItem('doraemon_token');
+                localStorage.removeItem('doraemon_last_reward');
             }
         }
     }, []);
@@ -72,6 +89,53 @@ const DoraemonApp: React.FC = () => {
         console.log('用户状态已更新:', newUser);
     };
 
+    const handleLogoClick = async () => {
+        // 检查是否正在处理
+        if (isAddingDorayaki) return;
+
+        const now = Date.now();
+        const timeSinceLastReward = now - lastDorayakiTime;
+
+        // 检查冷却时间
+        if (timeSinceLastReward < COOLDOWN_TIME) {
+            const remainingTime = Math.ceil((COOLDOWN_TIME - timeSinceLastReward) / (60 * 1000));
+            setRewardMessage(`别太贪心哦！还要等 ${remainingTime} 分钟才能再次领取铜锣烧 🥞`);
+            setShowRewardModal(true);
+            return;
+        }
+
+        setIsAddingDorayaki(true);
+
+        try {
+            const response = await addDorayaki(DORAYAKI_REWARD);
+
+            if (response.code === 200) {
+                // 更新本地用户状态
+                const updatedUser = {
+                    ...user,
+                    dorayakiCount: user.dorayakiCount + DORAYAKI_REWARD
+                };
+
+                setUser(updatedUser);
+                localStorage.setItem('doraemon_user', JSON.stringify(updatedUser));
+                localStorage.setItem('doraemon_last_reward', now.toString());
+                setLastDorayakiTime(now);
+
+                setRewardMessage(`太棒了！获得了 ${DORAYAKI_REWARD} 个铜锣烧 🥞\n哆啦A梦说："继续加油哦，大雄君！"`);
+                setShowRewardModal(true);
+            } else {
+                setRewardMessage('哎呀，出了点问题！请稍后再试 😢');
+                setShowRewardModal(true);
+            }
+        } catch (error) {
+            console.error('Add dorayaki error:', error);
+            setRewardMessage('网络异常，请检查网络连接后重试 📡');
+            setShowRewardModal(true);
+        } finally {
+            setIsAddingDorayaki(false);
+        }
+    };
+
     const handleBackHome = () => {
         setCurrentPage('home');
         setCurrentGadget(null);
@@ -95,8 +159,31 @@ const DoraemonApp: React.FC = () => {
                     <div className="flex justify-between items-center">
                         {/* Logo 区域 */}
                         <div className="flex items-center gap-4 cursor-pointer" onClick={() => setCurrentPage('home')}>
-                            <div className="w-12 h-12 bg-[#0096E1] rounded-full flex items-center justify-center border-2 border-black shadow-md transition-transform hover:scale-110">
-                                <span className="text-2xl">🔵</span>
+                            <div className="relative">
+                                <div
+                                    className={`w-12 h-12 rounded-full border-2 border-black shadow-md transition-all overflow-hidden ${
+                                        isAddingDorayaki
+                                            ? 'animate-pulse cursor-not-allowed opacity-70'
+                                            : 'hover:scale-110 cursor-pointer'
+                                    }`}
+                                    onClick={(e) => {
+                                        e.stopPropagation(); // 防止触发父级的导航
+                                        handleLogoClick();
+                                    }}
+                                    title={isAddingDorayaki ? "正在获取铜锣烧..." : "点击获取铜锣烧奖励！"}
+                                >
+                                    <img
+                                        src={HeaderImage}
+                                        alt="哆啦A梦头像"
+                                        className="w-full h-full object-cover"
+                                    />
+                                </div>
+                                {/* 加载状态指示器 */}
+                                {isAddingDorayaki && (
+                                    <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 rounded-full">
+                                        <span className="text-white text-lg">⏳</span>
+                                    </div>
+                                )}
                             </div>
                             <div>
                                 <h1 className="text-xl font-black text-[#0096E1] tracking-tight">
@@ -256,6 +343,17 @@ const DoraemonApp: React.FC = () => {
                 onConfirm={confirmLogout}
                 confirmText="确定退出"
                 cancelText="取消"
+            />
+
+            {/* 铜锣烧奖励提示弹窗 */}
+            <DoraeModal
+                isOpen={showRewardModal}
+                onClose={() => setShowRewardModal(false)}
+                title={rewardMessage.includes('太棒了') ? '🎉 获得奖励' : rewardMessage.includes('别太贪心') ? '⏰ 冷却中' : '💔 获取失败'}
+                message={rewardMessage}
+                type="info"
+                onConfirm={() => setShowRewardModal(false)}
+                confirmText="知道了"
             />
         </div>
     );
