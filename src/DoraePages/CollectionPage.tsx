@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Grid, Sparkles, X, Loader } from 'lucide-react';
+import { Grid, Sparkles, X, Loader, RefreshCw } from 'lucide-react';
 import { getGadgetCollection } from './api';
 import type { Gadget } from './types';
 
@@ -37,12 +37,23 @@ const CollectionPage: React.FC = () => {
             {/* 标题和进度 */}
             <div className="mb-8">
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
-                    <h2 className="text-3xl font-black text-gray-800 flex items-center gap-3">
-                        <div className="w-12 h-12 bg-[#0096E1] rounded-full flex items-center justify-center">
-                            <Grid className="text-white" size={24} />
-                        </div>
-                        道具图鉴
-                    </h2>
+                    <div className="flex items-center gap-3">
+                        <h2 className="text-3xl font-black text-gray-800 flex items-center gap-3">
+                            <div className="w-12 h-12 bg-[#0096E1] rounded-full flex items-center justify-center">
+                                <Grid className="text-white" size={24} />
+                            </div>
+                            道具图鉴
+                        </h2>
+                        <button
+                            onClick={() => loadCollection()}
+                            disabled={isLoading}
+                            className="flex items-center gap-2 px-3 py-2 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-lg transition-colors disabled:opacity-50"
+                            title="刷新收藏数据"
+                        >
+                            <RefreshCw size={16} className={isLoading ? 'animate-spin' : ''} />
+                            <span className="text-sm font-medium">刷新</span>
+                        </button>
+                    </div>
                     <span className="text-lg font-bold bg-[#D91E18] text-white px-4 py-2 rounded-full shadow-md">
                         {unlockedCount} / {totalGadgets}
                     </span>
@@ -92,7 +103,7 @@ const CollectionPage: React.FC = () => {
                     ))}
 
                     {/* 未解锁占位符 */}
-                    {Array.from({ length: Math.max(0, 15 - gadgets.length) }).map((_, i) => (
+                    {Array.from({ length: Math.max(0, totalGadgets - gadgets.length) }).map((_, i) => (
                         <div
                             key={`lock-${i}`}
                             className="aspect-square bg-gray-50 rounded-2xl flex items-center justify-center opacity-50 border-2 border-gray-100"

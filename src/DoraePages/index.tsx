@@ -82,10 +82,6 @@ const DoraemonApp: React.FC = () => {
         setCurrentPage('admin');
     };
 
-    const handleBackFromAdmin = () => {
-        setCurrentPage('home');
-    };
-
     // 未登录显示登录页面
     if (!user) {
         return <LoginPage onLogin={handleLogin} />;
@@ -179,7 +175,6 @@ const DoraemonApp: React.FC = () => {
                         user={user}
                         onWorrySubmitted={handleWorrySubmitted}
                         onUpdateUser={handleUpdateUser}
-                        onGoToAdmin={handleGoToAdmin}
                     />
                 )}
                 {currentPage === 'history' && <HistoryPage />}

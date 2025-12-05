@@ -11,9 +11,14 @@ import type {
 
 const BASE_URL = 'http://localhost:8080';
 
-// 获取 token
+// 获取普通用户 token
 const getToken = (): string | null => {
     return localStorage.getItem('doraemon_token');
+};
+
+// 获取管理员 token
+const getAdminToken = (): string | null => {
+    return localStorage.getItem('admin_token');
 };
 
 // 通用请求方法
@@ -21,7 +26,35 @@ async function request<T>(
     endpoint: string,
     options: RequestInit = {}
 ): Promise<ApiResponse<T>> {
-    const token = getToken();
+    // 优先使用普通用户token，如果没有则使用管理员token
+    const token = getToken() || getAdminToken();
+    const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+        ...(options.headers as Record<string, string>),
+    };
+
+    if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+    }
+
+    const response = await fetch(`${BASE_URL}${endpoint}`, {
+        ...options,
+        headers,
+    });
+
+    if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    return response.json();
+}
+
+// 管理员专用请求方法
+async function adminRequest<T>(
+    endpoint: string,
+    options: RequestInit = {}
+): Promise<ApiResponse<T>> {
+    const token = getAdminToken();
     const headers: Record<string, string> = {
         'Content-Type': 'application/json',
         ...(options.headers as Record<string, string>),
@@ -148,7 +181,7 @@ export async function adminLogin(username: string, password: string): Promise<Ap
 
 // 管理员登出
 export async function adminLogout(): Promise<ApiResponse<string>> {
-    return request<string>('/admin/logout', {
+    return adminRequest<string>('/admin/logout', {
         method: 'POST',
     });
 }
@@ -166,12 +199,12 @@ export async function generateWeeklyReport(): Promise<ApiResponse<{ reportConten
 
 // 获取所有道具
 export async function getAllGadgets(): Promise<ApiResponse<AdminGadget[]>> {
-    return request<AdminGadget[]>('/admin/gadgets');
+    return adminRequest<AdminGadget[]>('/admin/gadgets');
 }
 
 // 根据ID获取道具
 export async function getGadgetById(id: number): Promise<ApiResponse<AdminGadget>> {
-    return request<AdminGadget>(`/admin/gadgets/${id}`);
+    return adminRequest<AdminGadget>(`/admin/gadgets/${id}`);
 }
 
 // 分页查询道具
@@ -191,17 +224,17 @@ export async function getGadgetsByPage(
     const queryString = params.toString();
     const endpoint = queryString ? `/admin/gadgets/page?${queryString}` : '/admin/gadgets/page';
 
-    return request<AdminGadget[]>(endpoint);
+    return adminRequest<AdminGadget[]>(endpoint);
 }
 
 // 根据类型查询道具
 export async function getGadgetsByType(type: string): Promise<ApiResponse<AdminGadget[]>> {
-    return request<AdminGadget[]>(`/admin/gadgets/type/${type}`);
+    return adminRequest<AdminGadget[]>(`/admin/gadgets/type/${type}`);
 }
 
 // 新增道具
 export async function createGadget(gadget: Partial<AdminGadget>): Promise<ApiResponse<string>> {
-    return request<string>('/admin/gadgets', {
+    return adminRequest<string>('/admin/gadgets', {
         method: 'POST',
         body: JSON.stringify(gadget),
     });
@@ -209,7 +242,7 @@ export async function createGadget(gadget: Partial<AdminGadget>): Promise<ApiRes
 
 // 更新道具
 export async function updateGadget(id: number, gadget: Partial<AdminGadget>): Promise<ApiResponse<string>> {
-    return request<string>(`/admin/gadgets/${id}`, {
+    return adminRequest<string>(`/admin/gadgets/${id}`, {
         method: 'PUT',
         body: JSON.stringify(gadget),
     });
@@ -217,14 +250,14 @@ export async function updateGadget(id: number, gadget: Partial<AdminGadget>): Pr
 
 // 删除道具
 export async function deleteGadget(id: number): Promise<ApiResponse<string>> {
-    return request<string>(`/admin/gadgets/${id}`, {
+    return adminRequest<string>(`/admin/gadgets/${id}`, {
         method: 'DELETE',
     });
 }
 
 // 批量删除道具
 export async function deleteGadgets(ids: number[]): Promise<ApiResponse<string>> {
-    return request<string>('/admin/gadgets', {
+    return adminRequest<string>('/admin/gadgets', {
         method: 'DELETE',
         body: JSON.stringify(ids),
     });
@@ -232,7 +265,7 @@ export async function deleteGadgets(ids: number[]): Promise<ApiResponse<string>>
 
 // 获取道具统计信息
 export async function getGadgetStatistics(): Promise<ApiResponse<AdminGadgetStatsResponse>> {
-    return request<AdminGadgetStatsResponse>('/admin/gadgets/statistics');
+    return adminRequest<AdminGadgetStatsResponse>('/admin/gadgets/statistics');
 }
 
 // 文件上传接口

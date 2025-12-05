@@ -1,5 +1,5 @@
 import React, { useState, type ChangeEvent } from 'react';
-import { Sparkles, Settings } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { submitWorry } from './api';
 import type { User, Gadget } from './types';
 import yellowDoraemon from '@/assets/Doraepicture/yellow.png';
@@ -9,10 +9,9 @@ interface HomePageProps {
     user: User;
     onWorrySubmitted: (gadget: Gadget, worry: string, recordId?: string) => void;
     onUpdateUser: (updatedUser: Partial<User>) => void;
-    onGoToAdmin?: () => void;
 }
 
-const HomePage: React.FC<HomePageProps> = ({ user, onWorrySubmitted, onUpdateUser, onGoToAdmin }) => {
+const HomePage: React.FC<HomePageProps> = ({ user, onWorrySubmitted, onUpdateUser }) => {
     const [worryInput, setWorryInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
@@ -74,18 +73,6 @@ const HomePage: React.FC<HomePageProps> = ({ user, onWorrySubmitted, onUpdateUse
 
     return (
         <div className="max-w-7xl mx-auto">
-            {/* 管理员登录入口 */}
-            <div className="flex justify-end mb-4">
-                <button
-                    onClick={onGoToAdmin}
-                    className="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-gray-600 hover:text-gray-800"
-                    title="管理员登录"
-                >
-                    <Settings size={16} />
-                    <span className="text-sm">管理员</span>
-                </button>
-            </div>
-
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
                 {/* 左侧：欢迎区域 - 使用动态卡片效果 */}

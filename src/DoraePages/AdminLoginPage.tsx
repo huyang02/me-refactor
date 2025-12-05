@@ -199,8 +199,8 @@ export function AdminLoginPage({ onLogin }: AdminLoginPageProps) {
             const response: ApiResponse<LoginResponse> = await adminLogin(username, password);
 
             if (response.code === 200) {
-                // 登录成功，保存token
-                localStorage.setItem('doraemon_token', response.data.token);
+                // 登录成功，保存管理员专用token
+                localStorage.setItem('admin_token', response.data.token);
                 localStorage.setItem('admin_user', JSON.stringify(response.data.user));
                 // 调用回调函数
                 if (onLogin) {

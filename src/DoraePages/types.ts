@@ -75,11 +75,6 @@ export interface AdminGadget {
 // 道具统计响应
 export interface AdminGadgetStatsResponse {
     total: number;
-    learning?: number;
-    traffic?: number;
-    life?: number;
-    prank?: number;
-    defense?: number;
 }
 
 // 道具创建/更新请求

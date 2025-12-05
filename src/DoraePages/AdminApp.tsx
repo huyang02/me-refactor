@@ -15,9 +15,9 @@ const AdminApp: React.FC = () => {
     // 初始化：检查管理员登录状态
     useEffect(() => {
         const savedAdminUser = localStorage.getItem('admin_user');
-        const savedToken = localStorage.getItem('doraemon_token');
+        const savedAdminToken = localStorage.getItem('admin_token');
 
-        if (savedAdminUser && savedToken) {
+        if (savedAdminUser && savedAdminToken) {
             try {
                 const adminUser = JSON.parse(savedAdminUser);
                 if (adminUser.role === 'admin') {
@@ -26,7 +26,7 @@ const AdminApp: React.FC = () => {
             } catch (err) {
                 console.error('Parse admin user error:', err);
                 localStorage.removeItem('admin_user');
-                localStorage.removeItem('doraemon_token');
+                localStorage.removeItem('admin_token');
             }
         }
     }, []);
@@ -45,7 +45,8 @@ const AdminApp: React.FC = () => {
         } catch (err) {
             console.error('Logout error:', err);
         } finally {
-            localStorage.removeItem('doraemon_token');
+            // 只清除管理员相关的数据，保留普通用户的登录状态
+            localStorage.removeItem('admin_token');
             localStorage.removeItem('admin_user');
             setCurrentPage('admin-login');
         }
@@ -62,44 +63,7 @@ const AdminApp: React.FC = () => {
 
             {/* 已登录显示管理员页面 */}
             {currentPage === 'admin-dashboard' && (
-                <div className="min-h-screen bg-gray-50">
-                    {/* 顶部导航栏 */}
-                    <header className="bg-white shadow-md sticky top-0 z-50 border-b-2 border-gray-100">
-                        <div className="max-w-7xl mx-auto px-6 py-4">
-                            <div className="flex justify-between items-center">
-                                <div className="flex items-center gap-4">
-                                    <button
-                                        onClick={handleBackToHome}
-                                        className="flex items-center gap-2 text-gray-600 hover:text-gray-800 transition-colors"
-                                    >
-                                        <BackIcon size={20} />
-                                        返回首页
-                                    </button>
-                                    <div>
-                                        <h1 className="text-xl font-bold text-gray-800">
-                                            道具管理系统
-                                        </h1>
-                                        <p className="text-xs text-gray-400">管理员控制台</p>
-                                    </div>
-                                </div>
-
-                                <button
-                                    onClick={handleLogout}
-                                    className="bg-red-50 hover:bg-red-100 text-red-500 p-2.5 rounded-full transition-colors flex items-center gap-2"
-                                    title="退出登录"
-                                >
-                                    <LogOut size={18} />
-                                    <span className="hidden sm:inline text-sm">退出登录</span>
-                                </button>
-                            </div>
-                        </div>
-                    </header>
-
-                    {/* 主内容区 */}
-                    <main>
-                        <AdminPage />
-                    </main>
-                </div>
+                <AdminPage onLogout={handleLogout} />
             )}
 
             {/* 退出登录确认弹窗 */}
