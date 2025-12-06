@@ -7,7 +7,7 @@ interface ModalProps {
   onClose: () => void;
   title?: string;
   message?: string;
-  type?: 'confirm' | 'alert' | 'success' | 'loading';
+  type?: 'confirm' | 'alert' | 'success' | 'loading' | 'info';
   onConfirm?: () => void;
   confirmText?: string;
   cancelText?: string;
@@ -66,6 +66,13 @@ const DoraeModal: React.FC<ModalProps> = ({
           borderColor: 'border-blue-200',
           confirmBg: 'bg-blue-500 hover:bg-blue-600'
         };
+      case 'info':
+        return {
+          icon: <Sparkles className="w-6 h-6 text-blue-500" />,
+          iconBg: 'bg-blue-100',
+          borderColor: 'border-blue-200',
+          confirmBg: 'bg-blue-500 hover:bg-blue-600'
+        };
       default:
         return {
           icon: <Sparkles className="w-6 h-6 text-blue-500" />,
@@ -108,7 +115,7 @@ const DoraeModal: React.FC<ModalProps> = ({
                 )}
               </div>
               <h2 className="text-xl font-bold text-gray-800">
-                {title || (type === 'confirm' ? '确认操作' : type === 'alert' ? '提示' : type === 'success' ? '成功' : '处理中')}
+                {title || (type === 'confirm' ? '确认操作' : type === 'alert' ? '提示' : type === 'success' ? '成功' : type === 'loading' ? '处理中' : '信息')}
               </h2>
             </div>
             <button

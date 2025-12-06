@@ -9,7 +9,7 @@ import type {
     AdminGadgetStatsResponse
 } from './types';
 
-const BASE_URL = 'http://localhost:8080';
+ const BASE_URL = '/api';
 
 // 获取普通用户 token
 const getToken = (): string | null => {

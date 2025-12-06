@@ -137,13 +137,6 @@ const FormTitle = styled.h2`
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 `;
 
-const Description = styled.p`
-  color: rgba(255, 255, 255, 0.95);
-  font-size: 14px;
-  text-align: center;
-  margin: 0 0 20px 0;
-  line-height: 1.5;
-`;
 
 const Footer = styled.div`
   margin-top: 20px;

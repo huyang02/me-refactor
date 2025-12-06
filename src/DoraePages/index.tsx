@@ -109,7 +109,7 @@ const DoraemonApp: React.FC = () => {
         try {
             const response = await addDorayaki(DORAYAKI_REWARD);
 
-            if (response.code === 200) {
+            if (response.code === 200 && user) {
                 // 更新本地用户状态
                 const updatedUser = {
                     ...user,

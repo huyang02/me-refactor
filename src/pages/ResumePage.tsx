@@ -17,14 +17,14 @@ const experience = [
     highlightColor: "#FFD700",
   },
   {
-    role: "全栈开发实习生",
-    company: "乌有科技公司",
+    role: "全栈开发工程师",
+    company: "Dorae解忧百宝袋",
     period: "2024.01 - 2024.06",
     details: [
-      "参与企业级管理平台后端开发，基于 Spring MVC + Hibernate 实现用户权限管理与数据统计分析",
-      "使用 RabbitMQ 实现异步消息处理，提升系统吞吐量 40%，支持定时任务与消息重试机制",
-      "配合前端团队完成接口联调，编写单元测试覆盖率达到 80%，保障代码质量",
-      "使用 Docker 容器化部署应用，Jenkins 自动化构建，实现持续集成与持续部署",
+      "独立开发基于 Gemini AI 的智能解忧应用，前端采用 React 19 + TypeScript，后端使用 Spring Boot + MyBatis Plus",
+      "实现用户烦恼分析与道具推荐系统，集成 Gemini API 进行语义理解，支持历史记录管理与语音合成功能",
+      "设计响应式 UI 界面，使用 Tailwind CSS + Framer Motion 构建动画效果，支持深色模式与移动端适配",
+      "部署上线整套系统，实现用户增长 1000+，日均处理烦恼咨询 50+ 次，用户留存率达 85%",
     ],
     highlightColor: "#87CEEB",
   },
@@ -68,7 +68,7 @@ const skills = [
 const projects = [
   {
     title: "企业级电商平台后端系统",
-    link: "https://github.com/huyang02",
+    link: "https://gitee.com/young-h",
     description:
       "基于 Spring Boot + Spring Cloud 构建的微服务架构电商平台，包含商品管理、订单处理、支付集成、用户中心等核心模块，支持高并发与分布式部署。",
     highlights: [
@@ -80,7 +80,7 @@ const projects = [
   },
   {
     title: "智能学习管理系统",
-    link: "https://github.com/huyang02",
+    link: "https://gitee.com/young-h",
     description:
       "Spring Boot + MyBatis 开发的学习管理平台，提供课程管理、作业提交、成绩统计等功能，支持多租户架构与权限控制。",
     highlights: [
@@ -91,16 +91,20 @@ const projects = [
     highlightColor: "#4ECDC4",
   },
   {
-    title: "YoungUI 组件库",
+    title: "Dorae解忧百宝袋 - AI成长陪伴应用",
     link: "https://young04.top",
     description:
-      "基于 React + Tailwind 打造的轻量级组件库，封装 30+ 常用组件，支持深浅色主题与动效配置。",
-    highlights: ["提供 Storybook 演示与完整 TypeScript 类型", "沉淀在多个内部项目中复用"],
+      "基于 Gemini AI 的智能解忧应用，用户可以倾诉烦恼，AI 像哆啦A梦一样从百宝袋中推荐道具来解决问题。包含用户系统、历史记录、道具图鉴、语音合成等功能。",
+    highlights: [
+      "前端：React 19 + TypeScript + Vite + Tailwind CSS + Framer Motion，支持响应式设计与深色模式",
+      "后端：Spring Boot + MyBatis Plus + MySQL，集成 Gemini API 实现智能道具推荐与语音合成",
+      "功能：用户认证、烦恼分析、道具推荐、历史管理、语音播放、成长周报等完整功能体系"
+    ],
     highlightColor: "#95E1D3",
   },
   {
     title: "智能课程助手",
-    link: "https://github.com/huyang02",
+    link: "https://gitee.com/young-h",
     description:
       "通过课程爬虫 + LLM Prompt，总结课堂重点并推送待办提醒，实现课表与学习效率的双提升。",
     highlights: ["调用 Claude API 生成课堂摘要", "适配移动端与桌面端双端界面"],
@@ -129,7 +133,7 @@ const quickActions = [
   },
   {
     label: "关注更新",
-    onClick: () => window.open("https://github.com/huyang02", "_blank"),
+    onClick: () => window.open("https://gitee.com/young-h", "_blank"),
   },
 ]
 

@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { LogOut, ArrowLeft as BackIcon } from 'lucide-react';
 import { AdminLoginPage } from './AdminLoginPage';
 import { AdminPage } from './AdminPage';
 import { adminLogout } from './api';
@@ -31,7 +30,7 @@ const AdminApp: React.FC = () => {
         }
     }, []);
 
-    const handleAdminLogin = (loginResponse: LoginResponse) => {
+    const handleAdminLogin = (_loginResponse: LoginResponse) => {
         setCurrentPage('admin-dashboard');
     };
 
@@ -52,10 +51,7 @@ const AdminApp: React.FC = () => {
         }
     };
 
-    const handleBackToHome = () => {
-        window.location.href = '/me/Doraemon';
-    };
-
+  
     return (
         <>
             {/* 如果未登录显示登录页面 - 独立全屏 */}

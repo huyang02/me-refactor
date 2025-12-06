@@ -288,7 +288,7 @@ export function DockDemo() {
 
   // GitHub点击跳转
   const handleGithubClick = () => {
-    window.open("https://github.com/huyang02", "_blank") // 替换成你的GitHub地址
+    window.open("https://gitee.com/young-h", "_blank") // 替换成你的Gitee地址
   }
 
   // X点击跳转
