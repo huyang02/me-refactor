@@ -143,54 +143,54 @@ export default function ResumePage() {
   }, [])
 
   return (
-    <div className="min-h-screen w-full bg-white text-gray-900">
+    <div className="min-h-screen w-full bg-white text-gray-900 dark:bg-neutral-950 dark:text-gray-100">
       <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-12 px-4 py-12 sm:px-6 sm:py-16">
         <BackButton to="/" />
 
-        <section className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden bg-white">
+        <section className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden bg-white dark:bg-neutral-950">
           <OrbitingCirclesDemo className="h-[260px] w-full sm:h-[340px] md:h-[460px] lg:h-[520px]" />
         </section>
 
-        <section className="rounded-3xl border border-gray-200 bg-white shadow-xl transition-all duration-300 ease-in-out hover:shadow-2xl">
+        <section className="rounded-3xl border border-gray-200 bg-white shadow-xl transition-all duration-300 ease-in-out hover:shadow-2xl dark:border-neutral-700 dark:bg-neutral-900">
           <div className="grid gap-10 p-8 sm:p-10 lg:grid-cols-2 lg:items-center">
             <div className="space-y-6">
               <div className="space-y-3">
-                <p className="text-xs font-medium uppercase tracking-[0.35em] text-gray-500">个人简历</p>
-                <h1 className="text-3xl font-semibold leading-tight text-gray-900 sm:text-4xl">
+                <p className="text-xs font-medium uppercase tracking-[0.35em] text-gray-500 dark:text-gray-400">个人简历</p>
+                <h1 className="text-3xl font-semibold leading-tight text-gray-900 sm:text-4xl dark:text-gray-100">
                   Huyang· <Highlighter action="highlight" color="#FFD700" playOnHover={true}>Java 后端工程师</Highlighter>
                 </h1>
-                <p className="text-sm leading-6 text-gray-600">
-                  专注于 <Highlighter action="underline" color="#4A90E2" playOnHover={true}>Java 后端开发</Highlighter> 
+                <p className="text-sm leading-6 text-gray-600 dark:text-gray-300">
+                  专注于 <Highlighter action="underline" color="#4A90E2" playOnHover={true}>Java 后端开发</Highlighter>
                   与 <Highlighter action="underline" color="#50C878" playOnHover={true}>微服务架构</Highlighter>，
                   擅长 <Highlighter action="highlight" color="#FFE5B4" playOnHover={true}>Spring Boot、Spring Cloud</Highlighter> 技术栈，
                   拥有 <Highlighter action="underline" color="#FF6B6B" playOnHover={true}>高并发系统设计与优化</Highlighter> 经验，同时具备前端开发能力。
                 </p>
               </div>
-              <div className="flex flex-wrap gap-3 text-sm text-gray-500">
+              <div className="flex flex-wrap gap-3 text-sm text-gray-500 dark:text-gray-400">
                 <span>📍 江苏 · 可远程</span>
                 <span>⏱️ 求职意向：Java 后端开发工程师</span>
-                <span>📧 <a className="underline transition-colors hover:text-gray-900" href="mailto:501543470@qq.com">501543470@qq.com</a></span>
-                <span>📞 <a className="underline transition-colors hover:text-gray-900" href="tel:18115688557">181-1568-8557</a></span>
+                <span>📧 <a className="underline transition-colors hover:text-gray-900 dark:hover:text-white" href="mailto:501543470@qq.com">501543470@qq.com</a></span>
+                <span>📞 <a className="underline transition-colors hover:text-gray-900 dark:hover:text-white" href="tel:18115688557">181-1568-8557</a></span>
               </div>
               <div className="flex flex-wrap gap-3">
                 {quickActions.map((action) => (
                   <button
                     key={action.label}
                     onClick={() => handleAction(action.onClick)}
-                    className="rounded-full border border-gray-300 px-5 py-2 text-xs uppercase tracking-[0.2em] text-gray-600 transition-all duration-300 ease-in-out hover:scale-105 hover:border-gray-900 hover:bg-gray-900 hover:text-white hover:shadow-md"
+                    className="rounded-full border border-gray-300 px-5 py-2 text-xs uppercase tracking-[0.2em] text-gray-600 transition-all duration-300 ease-in-out hover:scale-105 hover:border-gray-900 hover:bg-gray-900 hover:text-white hover:shadow-md dark:border-neutral-600 dark:text-gray-300 dark:hover:border-gray-100 dark:hover:bg-gray-100 dark:hover:text-gray-900"
                   >
                     {action.label}
                   </button>
                 ))}
               </div>
             </div>
-            <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 ease-in-out hover:shadow-lg hover:border-gray-300">
-              <h2 className="text-lg font-semibold text-gray-900">README</h2>
-              <p className="mt-2 text-sm text-gray-600">{readmeSummary.body}</p>
-              <ul className="mt-4 space-y-2 text-sm text-gray-600">
+            <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 ease-in-out hover:shadow-lg hover:border-gray-300 dark:border-neutral-700 dark:bg-neutral-800">
+              <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">README</h2>
+              <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">{readmeSummary.body}</p>
+              <ul className="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-300">
                 {readmeSummary.bullets.map((item) => (
-                  <li key={item} className="flex items-start gap-2 transition-colors hover:text-gray-900">
-                    <span className="mt-1 inline-block size-1.5 rounded-full bg-gray-900" />
+                  <li key={item} className="flex items-start gap-2 transition-colors hover:text-gray-900 dark:hover:text-white">
+                    <span className="mt-1 inline-block size-1.5 rounded-full bg-gray-900 dark:bg-gray-100" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -199,33 +199,33 @@ export default function ResumePage() {
           </div>
         </section>
 
-        <section className="rounded-3xl border border-gray-200 bg-white p-10 shadow-sm transition-all duration-300 ease-in-out hover:shadow-lg">
+        <section className="rounded-3xl border border-gray-200 bg-white p-10 shadow-sm transition-all duration-300 ease-in-out hover:shadow-lg dark:border-neutral-700 dark:bg-neutral-900">
           <h2 className="text-2xl font-semibold">核心技能</h2>
           <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {skills.map((skill) => (
               <div
                 key={skill.name}
-                className="rounded-2xl border border-gray-100 bg-gray-50 p-6 shadow-inner transition-all duration-300 ease-in-out hover:border-gray-200 hover:bg-white hover:shadow-lg cursor-pointer"
+                className="rounded-2xl border border-gray-100 bg-gray-50 p-6 shadow-inner transition-all duration-300 ease-in-out hover:border-gray-200 hover:bg-white hover:shadow-lg cursor-pointer dark:border-neutral-800 dark:bg-neutral-800 dark:hover:border-neutral-600 dark:hover:bg-neutral-700"
               >
-                <h3 className="text-lg font-semibold text-gray-900 transition-colors hover:text-gray-700">
+                <h3 className="text-lg font-semibold text-gray-900 transition-colors hover:text-gray-700 dark:text-gray-100 dark:hover:text-white">
                   {skill.name}
                 </h3>
-                <p className="mt-3 text-sm leading-6 text-gray-600">{skill.items.join(" · ")}</p>
+                <p className="mt-3 text-sm leading-6 text-gray-600 dark:text-gray-300">{skill.items.join(" · ")}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <section className="rounded-3xl border border-gray-200 bg-white p-10 shadow-sm transition-all duration-300 ease-in-out hover:shadow-lg">
+        <section className="rounded-3xl border border-gray-200 bg-white p-10 shadow-sm transition-all duration-300 ease-in-out hover:shadow-lg dark:border-neutral-700 dark:bg-neutral-900">
           <h2 className="text-2xl font-semibold">项目经历</h2>
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             {projects.map((project) => (
               <article
                 key={project.title}
-                className="flex h-full flex-col gap-4 rounded-2xl border border-gray-100 bg-gray-50 p-6 shadow-inner transition-all duration-300 ease-in-out hover:border-gray-200 hover:bg-white hover:shadow-xl cursor-pointer"
+                className="flex h-full flex-col gap-4 rounded-2xl border border-gray-100 bg-gray-50 p-6 shadow-inner transition-all duration-300 ease-in-out hover:border-gray-200 hover:bg-white hover:shadow-xl cursor-pointer dark:border-neutral-800 dark:bg-neutral-800 dark:hover:border-neutral-600 dark:hover:bg-neutral-700"
               >
                 <header className="flex items-start justify-between gap-3">
-                  <h3 className="text-lg font-semibold text-gray-900 transition-colors hover:text-gray-700">
+                  <h3 className="text-lg font-semibold text-gray-900 transition-colors hover:text-gray-700 dark:text-gray-100 dark:hover:text-white">
                     <Highlighter action="highlight" color={project.highlightColor} playOnHover={true}>
                       {project.title}
                     </Highlighter>
@@ -234,16 +234,16 @@ export default function ResumePage() {
                     href={project.link}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-xs uppercase tracking-[0.2em] text-gray-500 transition-all duration-300 ease-in-out hover:scale-110 hover:text-gray-900 hover:underline"
+                    className="text-xs uppercase tracking-[0.2em] text-gray-500 transition-all duration-300 ease-in-out hover:scale-110 hover:text-gray-900 hover:underline dark:text-gray-400 dark:hover:text-white"
                   >
                     查看项目
                   </a>
                 </header>
-                <p className="flex-1 text-sm leading-6 text-gray-600">{project.description}</p>
-                <ul className="space-y-2 text-sm text-gray-600">
+                <p className="flex-1 text-sm leading-6 text-gray-600 dark:text-gray-300">{project.description}</p>
+                <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-300">
                   {project.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-2 transition-colors hover:text-gray-900">
-                      <span className="mt-1 inline-block size-1.5 rounded-full bg-gray-900 transition-transform hover:scale-125" />
+                      <span className="mt-1 inline-block size-1.5 rounded-full bg-gray-900 transition-transform hover:scale-125 dark:bg-gray-100" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -253,31 +253,31 @@ export default function ResumePage() {
           </div>
         </section>
 
-        <section className="rounded-3xl border border-gray-200 bg-white p-10 shadow-sm transition-all duration-300 ease-in-out hover:shadow-lg">
+        <section className="rounded-3xl border border-gray-200 bg-white p-10 shadow-sm transition-all duration-300 ease-in-out hover:shadow-lg dark:border-neutral-700 dark:bg-neutral-900">
           <h2 className="text-2xl font-semibold">工作 / 实践经历</h2>
           <div className="mt-6 space-y-6">
             {experience.map((item) => (
               <article
                 key={item.role}
-                className="rounded-2xl border border-gray-100 bg-gray-50 p-6 shadow-inner transition-all duration-300 ease-in-out hover:border-gray-200 hover:bg-white hover:shadow-lg cursor-pointer"
+                className="rounded-2xl border border-gray-100 bg-gray-50 p-6 shadow-inner transition-all duration-300 ease-in-out hover:border-gray-200 hover:bg-white hover:shadow-lg cursor-pointer dark:border-neutral-800 dark:bg-neutral-800 dark:hover:border-neutral-600 dark:hover:bg-neutral-700"
               >
                 <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-900 transition-colors hover:text-gray-700">
+                    <h3 className="text-lg font-semibold text-gray-900 transition-colors hover:text-gray-700 dark:text-gray-100 dark:hover:text-white">
                       <Highlighter action="box" color={item.highlightColor} strokeWidth={2} playOnHover={true}>
                         {item.role}
                       </Highlighter>
                     </h3>
-                    <p className="text-sm text-gray-500 transition-colors hover:text-gray-700">{item.company}</p>
+                    <p className="text-sm text-gray-500 transition-colors hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">{item.company}</p>
                   </div>
-                  <span className="text-xs uppercase tracking-[0.25em] text-gray-500 transition-colors hover:text-gray-700">
+                  <span className="text-xs uppercase tracking-[0.25em] text-gray-500 transition-colors hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
                     {item.period}
                   </span>
                 </div>
-                <ul className="mt-4 space-y-2 text-sm leading-6 text-gray-600">
+                <ul className="mt-4 space-y-2 text-sm leading-6 text-gray-600 dark:text-gray-300">
                   {item.details.map((detail) => (
                     <li key={detail} className="flex items-start gap-2 transition-colors hover:text-gray-900">
-                      <span className="mt-1 inline-block size-1.5 rounded-full bg-gray-900 transition-transform hover:scale-125" />
+                      <span className="mt-1 inline-block size-1.5 rounded-full bg-gray-900 transition-transform hover:scale-125 dark:bg-gray-100" />
                       <span>{detail}</span>
                     </li>
                   ))}
@@ -287,8 +287,8 @@ export default function ResumePage() {
           </div>
         </section>
 
-        <footer className="rounded-3xl border border-gray-200 bg-white p-10 text-sm text-gray-500 shadow-sm transition-all duration-300 ease-in-out hover:shadow-md hover:border-gray-300">
-          <p className="transition-colors hover:text-gray-700">This is a demo version. Still in progress — minor bugs may exist.</p>
+        <footer className="rounded-3xl border border-gray-200 bg-white p-10 text-sm text-gray-500 shadow-sm transition-all duration-300 ease-in-out hover:shadow-md hover:border-gray-300 dark:border-neutral-700 dark:bg-neutral-900 dark:text-gray-400">
+          <p className="transition-colors hover:text-gray-700 dark:hover:text-gray-200">This is a demo version. Still in progress — minor bugs may exist.</p>
         </footer>
       </main>
     </div>
