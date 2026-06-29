@@ -79,14 +79,14 @@ const projects = [
     highlightColor: "#FF6B6B",
   },
   {
-    title: "智能学习管理系统",
-    link: "https://gitee.com/young-h",
+    title: "一瞬筏 · Handwritten Letter - 古风阅后即焚密信",
+    link: "https://snap.young04.top",
     description:
-      "Spring Boot + MyBatis 开发的学习管理平台，提供课程管理、作业提交、成绩统计等功能，支持多租户架构与权限控制。",
+      "独立设计并全栈开发的古风水墨书信化密信服务。选一张信纸、手写一段话，生成一封阅后即焚的密信链接发给对方；对方打开后看到的是宣纸上逐字手书的呈现，读完即焚、不可追溯。",
     highlights: [
-      "基于 Spring Security 实现 JWT 认证与 RBAC 权限控制",
-      "使用 Elasticsearch 实现全文搜索，支持课程内容与作业快速检索",
-      "前后端分离架构，RESTful API 设计，接口响应时间优化至 150ms",
+      "前端：SvelteKit 2 + Svelte 5（Runes 响应式），自托管中文字体子集化（92 个 woff2），纯 JS 逐字计算坐标实现手书布局，支持横/竖排与长信自动分页",
+      "后端：Rust + axum + redis（valkey），多阶段 Docker 构建最终镜像仅 ~24MB，适合 2GB 小服务器部署",
+      "安全：客户端 AES-GCM 加密，密钥仅存于 URL # 片段，服务端零知识只存密文；支持按次数/时间过期"
     ],
     highlightColor: "#4ECDC4",
   },
@@ -288,7 +288,7 @@ export default function ResumePage() {
         </section>
 
         <footer className="rounded-3xl border border-gray-200 bg-white p-10 text-sm text-gray-500 shadow-sm transition-all duration-300 ease-in-out hover:shadow-md hover:border-gray-300">
-          <p className="transition-colors hover:text-gray-700">仅为演示版本，网站仅仅处于测试阶段，ai写的可能会有错误。</p>
+          <p className="transition-colors hover:text-gray-700">This is a demo version. Still in progress — minor bugs may exist.</p>
         </footer>
       </main>
     </div>

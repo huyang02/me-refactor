@@ -1,6 +1,7 @@
 import  {  useEffect, useRef, useState } from "react"
 import { motion, useSpring } from "framer-motion"
 import type {FC} from"react"
+import mousePng from "@/assets/img/mouse.png"
 
 interface Position {
   x: number
@@ -79,6 +80,19 @@ const DefaultCursorSVG: FC = () => {
   )
 }
 
+// 自定义鼠标图案（悬停在带 data-cursor="mouse" 的元素上时显示）
+const MouseCursor: FC = () => {
+  return (
+    <img
+      src={mousePng}
+      alt=""
+      width={32}
+      height={32}
+      style={{ pointerEvents: "none", userSelect: "none" }}
+    />
+  )
+}
+
 export function SmoothCursor({
   cursor = <DefaultCursorSVG />,
   springConfig = {
@@ -89,6 +103,8 @@ export function SmoothCursor({
   },
 }: SmoothCursorProps) {
   const [_isMoving, setIsMoving] = useState(false)
+  // 当前光标变体：默认箭头；悬停在带 data-cursor="mouse" 的元素上时切换为 mouse.png
+  const [cursorVariant, setCursorVariant] = useState<"default" | "mouse">("default")
   const lastMousePos = useRef<Position>({ x: 0, y: 0 })
   const velocity = useRef<Position>({ x: 0, y: 0 })
   const lastUpdateTime = useRef(Date.now())
@@ -134,6 +150,12 @@ export function SmoothCursor({
 
       cursorX.set(currentPos.x)
       cursorY.set(currentPos.y)
+
+      // 检测鼠标是否悬停在带 data-cursor 标记的元素上，切换光标图案
+      const target = e.target as Element | null
+      const cursorEl = target?.closest?.("[data-cursor]")
+      const variant = cursorEl?.getAttribute("data-cursor")
+      setCursorVariant(variant === "mouse" ? "mouse" : "default")
 
       if (speed > 0.1) {
         const currentAngle =
@@ -209,7 +231,7 @@ export function SmoothCursor({
       }}
       // ... 其他属性不变 ...
     ></motion.div>
-      {cursor}
+      {cursorVariant === "mouse" ? <MouseCursor /> : cursor}
     </motion.div>
   )
 }

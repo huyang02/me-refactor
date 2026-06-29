@@ -8,6 +8,16 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // 主题初始化（在 React 渲染前执行，避免明暗闪烁）
+      // 优先级：localStorage 手动选择 > 系统偏好
+      ;(function () {
+        var stored = localStorage.getItem("theme")
+        var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches
+        var shouldDark = stored ? stored === "dark" : systemDark
+        if (shouldDark) document.documentElement.classList.add("dark")
+      })()
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

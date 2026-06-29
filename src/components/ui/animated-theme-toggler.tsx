@@ -33,6 +33,17 @@ export const AnimatedThemeToggler = ({
     return () => observer.disconnect()
   }, [])
 
+  // 跟随系统主题：仅当用户未手动选择时（localStorage 无 theme），系统变化则自动跟随
+  useEffect(() => {
+    const mql = window.matchMedia("(prefers-color-scheme: dark)")
+    const onChange = (e: MediaQueryListEvent) => {
+      if (localStorage.getItem("theme")) return // 用户已手动选择，不跟随
+      document.documentElement.classList.toggle("dark", e.matches)
+    }
+    mql.addEventListener("change", onChange)
+    return () => mql.removeEventListener("change", onChange)
+  }, [])
+
   const toggleTheme = useCallback(async () => {
     if (!buttonRef.current) return
 

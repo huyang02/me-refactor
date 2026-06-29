@@ -17,6 +17,8 @@ interface BentoCardProps extends ComponentPropsWithoutRef<"div"> {
   description: string
   href: string
   cta: string
+  newTab?: boolean
+  "data-cursor"?: string
 }
 
 const BentoGrid = ({ children, className, ...props }: BentoGridProps) => {
@@ -41,6 +43,7 @@ const BentoCard = ({
   description,
   href,
   cta,
+  newTab,
   ...props
 }: BentoCardProps) => {
   // 获取完整的 URL,添加 base 前缀
@@ -53,6 +56,8 @@ const BentoCard = ({
   }
 
   const fullHref = getFullHref()
+  // newTab 为 true 时在新标签页打开（外部链接或需要保留当前页的卡片）
+  const linkProps = newTab ? { target: "_blank", rel: "noopener noreferrer" } : {}
 
   return (
   <div
@@ -88,7 +93,7 @@ const BentoCard = ({
           size="sm"
           className="pointer-events-auto p-0"
         >
-          <a href={fullHref}>
+          <a href={fullHref} {...linkProps}>
             {cta}
             <ArrowRightIcon className="ms-2 h-4 w-4 rtl:rotate-180" />
           </a>
@@ -107,7 +112,7 @@ const BentoCard = ({
         size="sm"
         className="pointer-events-auto p-0"
       >
-        <a href={fullHref}>
+        <a href={fullHref} {...linkProps}>
           {cta}
           <ArrowRightIcon className="ms-2 h-4 w-4 rtl:rotate-180" />
         </a>

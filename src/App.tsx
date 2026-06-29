@@ -10,6 +10,8 @@ import {
 } from "@radix-ui/react-icons"
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 import { Meteors } from "@/components/ui/meteors"
+import { Birds } from "@/components/ui/birds"
+import { Divider } from "@/components/ui/divider"
 import { SmoothCursor } from "@/components/ui/smooth-cursor"
 import { ComicText } from "@/components/ui/comic-text"
 "use client"
@@ -19,7 +21,6 @@ import { OrbitingCirclesDemo } from "@/components/orbiting-circles-demo"
 import ResumePage from "@/pages/ResumePage"
 import HoverPage from "@/pages/HoverPage"
 import FancyPage from "@/pages/FancyPage"
-import CalendarPage from "@/pages/CalendarPage"
 import NotificationsPage from "@/pages/NotificationsPage"
 import DoraemonApp from "@/DoraePages/index"
 
@@ -30,6 +31,7 @@ import image4 from './assets/img/4.jpeg'
 import image5 from './assets/img/5.jpeg'
 // import image6 from './assets/img/6.jpeg'
 import youngImage from './assets/img/young.jpg'
+import youngIcon from './assets/img/youngIcon.svg'
 import blogIcon from './assets/Icon/BlogIcon.gif'
 // import { Phone, Mail, Globe, Github, Twitter } from 'lucide-react';
 // import { toast } from "sonner"
@@ -141,6 +143,10 @@ const ColorfulCalendarIcon = ({ className, ...props }: React.ComponentProps<type
 const ColorfulBellIcon = ({ className, ...props }: React.ComponentProps<typeof BellIcon>) => (
   <BellIcon className={cn("text-rose-500", className)} {...props} />
 )
+// young 头像图标（SVG，含描边动画），尺寸由 className 控制，与其它卡片图标保持一致
+const YoungIcon = ({ className }: { className?: string }) => (
+  <img src={youngIcon} alt="young" className={cn("object-contain", className)} />
+)
 
 // 功能卡片数据
 const features = [
@@ -149,7 +155,7 @@ const features = [
     name: "Who am I?",
     description: "you can get to know me a little.",
     href: "/resume",
-    cta: "it's fake!",
+    cta: "HELLO",
     background: (
       <div className="absolute inset-0 overflow-hidden blur-[1.5px] opacity-30">
         <OrbitingCirclesDemo className="absolute inset-0" />
@@ -176,16 +182,19 @@ const features = [
     description: "What's troubling you?",
     href: "/Doraemon",
     cta: "Learn more",
+    newTab: true,
+    "data-cursor": "mouse",
     background: <img className="absolute -top-20 -right-20 opacity-60" />,
     className: "lg:col-start-1 lg:col-end-2 lg:row-start-3 lg:row-end-4",
   },
   {
-    Icon: ColorfulCalendarIcon,
-    name: "Calendar",
-    description: "Use the calendar to filter your files by date.",
-    href: "/calendar",
-    cta: "Learn more",
-    background: <img className="absolute -top-20 -right-20 opacity-60" />,
+    Icon: YoungIcon,
+    name: "Self-destruct",
+    description: "I shall write you epistles.",
+    href: "https://snap.young04.top",
+    cta: "Pen",
+    newTab: true,
+    background: <Birds />,
     className: "lg:col-start-3 lg:col-end-3 lg:row-start-1 lg:row-end-2",
   },
   {
@@ -513,7 +522,8 @@ export function MainApp() {
       {/* <h2 className="text-2xl font-bold mb-6 text-center" >Marquee 网页施工中。。。</h2> */}
       <MarqueeDemo />
       {/* 跑马灯 */}
-      <h2 className="text-2xl font-bold my-8 text-center" >Marquee 网页施工中。。。</h2>
+      <Divider className="my-8 sm:my-12" />
+      {/* 渐变细线分隔 */}
       <BentoDemo />
       {/* 板式网格 */}
       <SmoothCursor />
@@ -545,9 +555,6 @@ const App = () => {
     }
     if (routePath === "/fancy") {
       return <FancyPage />
-    }
-    if (routePath === "/calendar") {
-      return <CalendarPage />
     }
     if (routePath === "/notifications") {
       return <NotificationsPage />

@@ -9,7 +9,11 @@ import type {
     AdminGadgetStatsResponse
 } from './types';
 
- const BASE_URL = '/api';
+// API 基础地址：由 Vite 环境变量自动切换
+// - 开发（npm run dev）：读取 .env.development → http://localhost:8080
+// - 生产（npm run build）：读取 .env.production → /api
+// 这样本地调试和部署都不用手动改这个地址
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
 // 获取普通用户 token
 const getToken = (): string | null => {
