@@ -44,7 +44,7 @@ export function DockDemo() {
 
   // 博客点击跳转链接
   const handleBlogClick = () => {
-    window.open("https://young04.top", "_blank") // 替换成你的博客地址
+    window.open("https://blog.young04.top", "_blank") // 博客地址
   }
 
   // GitHub点击跳转

@@ -80,7 +80,7 @@ const projects = [
   },
   {
     title: "一瞬筏 · Handwritten Letter - 古风阅后即焚密信",
-    link: "https://snap.young04.top",
+    link: "https://gitee.com/young-h",
     description:
       "独立设计并全栈开发的古风水墨书信化密信服务。选一张信纸、手写一段话，生成一封阅后即焚的密信链接发给对方；对方打开后看到的是宣纸上逐字手书的呈现，读完即焚、不可追溯。",
     highlights: [
@@ -92,7 +92,7 @@ const projects = [
   },
   {
     title: "Dorae解忧百宝袋 - AI成长陪伴应用",
-    link: "https://young04.top",
+    link: "https://gitee.com/young-h",
     description:
       "基于 Gemini AI 的智能解忧应用，用户可以倾诉烦恼，AI 像哆啦A梦一样从百宝袋中推荐道具来解决问题。包含用户系统、历史记录、道具图鉴、语音合成等功能。",
     highlights: [

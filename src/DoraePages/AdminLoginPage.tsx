@@ -211,7 +211,9 @@ export function AdminLoginPage({ onLogin }: AdminLoginPageProps) {
     };
 
     const handleBackToHome = () => {
-        window.location.href = '/me/Doraemon';
+        // 用 BASE_URL 动态拼接，避免硬编码 /me；以后改 base 配置也能自动适应
+        const base = import.meta.env.BASE_URL.replace(/\/$/, ''); // 去掉末尾 /
+        window.location.href = `${base}/Doraemon`;
     };
 
     return (
