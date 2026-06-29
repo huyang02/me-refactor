@@ -25,3 +25,5 @@ dist-ssr
 
 # build 产物（vite outDir=me）
 me
+# 部署用压缩包
+*.zip

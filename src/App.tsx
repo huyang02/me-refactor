@@ -3,7 +3,6 @@ import { Marquee } from "@/components/ui/marquee"
 import { BentoCard, BentoGrid } from "@/components/ui/bento-grid"
 import {
   BellIcon,
-  CalendarIcon,
   FileTextIcon,
   GlobeIcon,
   InputIcon,
@@ -136,9 +135,6 @@ const ColorfulInputIcon = ({ className, ...props }: React.ComponentProps<typeof 
 )
 const ColorfulGlobeIcon = ({ className, ...props }: React.ComponentProps<typeof GlobeIcon>) => (
   <GlobeIcon className={cn("text-green-500", className)} {...props} />
-)
-const ColorfulCalendarIcon = ({ className, ...props }: React.ComponentProps<typeof CalendarIcon>) => (
-  <CalendarIcon className={cn("text-amber-500", className)} {...props} />
 )
 const ColorfulBellIcon = ({ className, ...props }: React.ComponentProps<typeof BellIcon>) => (
   <BellIcon className={cn("text-rose-500", className)} {...props} />
