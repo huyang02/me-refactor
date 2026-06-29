@@ -7,7 +7,7 @@ import CollectionPage from './CollectionPage';
 import ResultPage from './ResultPage';
 import AdminApp from './AdminApp';
 import { logout, addDorayaki } from './api';
-import { DoraeModal } from '../components/Dorae/check';
+import { DoraeModal } from '../components/Dorae/Check';
 import type { User, Gadget } from './types';
 import HeaderImage from '../assets/Doraepicture/Header.png';
 
@@ -86,7 +86,6 @@ const DoraemonApp: React.FC = () => {
         const newUser = { ...user, ...updatedUser };
         setUser(newUser);
         localStorage.setItem('doraemon_user', JSON.stringify(newUser));
-        console.log('用户状态已更新:', newUser);
     };
 
     const handleLogoClick = async () => {

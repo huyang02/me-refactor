@@ -3,7 +3,7 @@ import { AdminLoginPage } from './AdminLoginPage';
 import { AdminPage } from './AdminPage';
 import { adminLogout } from './api';
 import type { LoginResponse } from './types';
-import { DoraeModal } from '../components/Dorae/check';
+import { DoraeModal } from '../components/Dorae/Check';
 
 type PageType = 'admin-login' | 'admin-dashboard';
 

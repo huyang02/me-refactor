@@ -27,9 +27,6 @@ const DoraeModal: React.FC<ModalProps> = ({
 }) => {
   if (!isOpen) return null;
 
-  // 调试：检查图片路径
-  console.log('背景图片路径:', checkbackImage);
-
   const handleConfirm = () => {
     if (onConfirm) {
       onConfirm();
@@ -174,17 +171,4 @@ const DoraeModal: React.FC<ModalProps> = ({
   );
 };
 
-// 重写原有的 CheckButton 组件
-const CheckButton = () => {
-  return (
-    <button className="group relative px-6 py-3 bg-blue-500 text-white rounded-full font-medium transition-all duration-300 hover:scale-105 active:scale-95 hover:shadow-lg">
-      <span className="flex items-center gap-2">
-        <Check className="w-5 h-5" />
-        确认
-      </span>
-      <div className="absolute inset-0 rounded-full bg-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-    </button>
-  );
-};
-
-export { DoraeModal, CheckButton };
+export { DoraeModal };

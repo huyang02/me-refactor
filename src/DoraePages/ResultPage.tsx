@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Sparkles, RefreshCw, Loader, Home as HomeIcon } from 'lucide-react';
 import { regenerateGadget } from './api';
-import { DoraeModal } from '../components/Dorae/check';
+import { DoraeModal } from '../components/Dorae/Check';
 import type { Gadget, User } from './types';
 import DoraemonResultImg from '../assets/Doraepicture/Result.png';
-import GlowCard from '../components/Dorae/Result_left';
+import GlowCard from '../components/Dorae/ResultLeft';
 
 interface ResultPageProps {
     gadget: Gadget;

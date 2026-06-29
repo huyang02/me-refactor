@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, Trash2, FileText, Loader, Edit } from 'lucide-react';
 import { getWorryHistory, deleteWorry, generateWeeklyReport, searchGadgetUsage, updateWorryRecord } from './api';
-import { DoraeModal } from '../components/Dorae/check';
+import { DoraeModal } from '../components/Dorae/Check';
 import UpdateWorryRecord from '../components/Dorae/UpdateWorryRecord';
-import SearchInput from '../components/Dorae/search';
+import SearchInput from '../components/Dorae/Search';
 import type { HistoryRecord } from './types';
 
 const HistoryPage: React.FC = () => {

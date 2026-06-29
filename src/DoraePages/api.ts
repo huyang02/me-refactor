@@ -26,12 +26,13 @@ const getAdminToken = (): string | null => {
 };
 
 // 通用请求方法
+// authType: 'user'（默认，普通用户 token 优先，回退管理员）| 'admin'（仅管理员 token）
 async function request<T>(
     endpoint: string,
-    options: RequestInit = {}
+    options: RequestInit = {},
+    authType: 'user' | 'admin' = 'user'
 ): Promise<ApiResponse<T>> {
-    // 优先使用普通用户token，如果没有则使用管理员token
-    const token = getToken() || getAdminToken();
+    const token = authType === 'admin' ? getAdminToken() : (getToken() || getAdminToken());
     const headers: Record<string, string> = {
         'Content-Type': 'application/json',
         ...(options.headers as Record<string, string>),
@@ -53,31 +54,12 @@ async function request<T>(
     return response.json();
 }
 
-// 管理员专用请求方法
+// 管理员专用请求（委托给 request，使用管理员 token）
 async function adminRequest<T>(
     endpoint: string,
     options: RequestInit = {}
 ): Promise<ApiResponse<T>> {
-    const token = getAdminToken();
-    const headers: Record<string, string> = {
-        'Content-Type': 'application/json',
-        ...(options.headers as Record<string, string>),
-    };
-
-    if (token) {
-        headers['Authorization'] = `Bearer ${token}`;
-    }
-
-    const response = await fetch(`${BASE_URL}${endpoint}`, {
-        ...options,
-        headers,
-    });
-
-    if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-    }
-
-    return response.json();
+    return request<T>(endpoint, options, 'admin');
 }
 
 // 用户登录/注册
@@ -198,8 +180,6 @@ export async function adminLogout(): Promise<ApiResponse<string>> {
         method: 'POST',
     });
 }
-
-// 生成语音
 
 // 生成周报
 export async function generateWeeklyReport(): Promise<ApiResponse<{ reportContent: string; generatedAt: string }>> {
