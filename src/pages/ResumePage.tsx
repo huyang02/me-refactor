@@ -79,7 +79,7 @@ const projects = [
     highlightColor: "#FF6B6B",
   },
   {
-    title: "一瞬筏 · Handwritten Letter - 古风阅后即焚密信",
+    title: "一瞬笺 · Handwritten Letter - 古风阅后即焚密信",
     link: "https://gitee.com/young-h",
     description:
       "独立设计并全栈开发的古风水墨书信化密信服务。选一张信纸、手写一段话，生成一封阅后即焚的密信链接发给对方；对方打开后看到的是宣纸上逐字手书的呈现，读完即焚、不可追溯。",
