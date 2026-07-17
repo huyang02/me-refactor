@@ -7,8 +7,6 @@ export default function NotificationsPage() {
 
       <style>
         {`
-          @import url("https://fonts.googleapis.com/css?family=Fredoka+One");
-
           .store-container {
             line-height: 0;
             margin: 50px auto;
@@ -346,7 +344,7 @@ export default function NotificationsPage() {
                 <polyline fill="none" className="stroke" points="520 182.8 558.5 214.2 520 243.7 "/>
                 <path fill="#FFF" className="stroke"
                       d="M506.9 253.6H21.2c-6.6 0-12-5.4-12-12v-56.7c0-6.6 5.4-12 12-12h485.8c6.6 0 12 5.4 12 12v56.7C518.9 248.2 513.5 253.6 506.9 253.6z"/>
-                <text transform="matrix(1.0027 0 0 1 44.8218 224.8768)" fontFamily='Fredoka One' fontSize="34"
+                <text transform="matrix(1.0027 0 0 1 44.8218 224.8768)" fontFamily='Arial Black, Impact, sans-serif' fontSize="34"
                       fill="#0170BB"> 我正在施工
                 </text>
                 <path fill="#a5c7e4"
@@ -425,7 +423,7 @@ export default function NotificationsPage() {
                 <ellipse fill="#FFF" className="stroke" cx="842.2" cy="601" rx="10" ry="10"/>
                 <path fill="#a5c7e4"
                       d="M909.3 740.7H775.1c-5.5 0-10-4.5-10-10v-47.9c0-5.5 4.5-10 10-10h134.2c5.5 0 10 4.5 10 10v47.9C919.3 736.2 914.8 740.7 909.3 740.7z"/>
-                <text transform="matrix(1.0027 0 0 1 789.6294 721.7501)" fill="#FFF" fontFamily='Fredoka One'
+                <text transform="matrix(1.0027 0 0 1 789.6294 721.7501)" fill="#FFF" fontFamily='Arial Black, Impact, sans-serif'
                       fontSize="38"> OPEN
                 </text>
                 <path fill="none" className="stroke"

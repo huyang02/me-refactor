@@ -6,8 +6,6 @@ const HoverPage = () => {
       {/* 全局样式 */}
       <style>
         {`
-          @import url("https://fonts.googleapis.com/css2?family=Bungee&display=swap");
-
           body {
             margin: 0;
             padding: 0;
@@ -115,7 +113,7 @@ const HoverPage = () => {
           }
 
           .hover-link {
-            font-family: "Bungee", cursive;
+            font-family: "Arial Black", "Impact", "Helvetica Neue", sans-serif;
             font-size: 2.5em;
             text-decoration: none;
           }
