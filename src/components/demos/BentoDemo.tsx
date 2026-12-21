@@ -42,7 +42,7 @@ const features = [
     Icon: ColorfulGlobeIcon,
     name: "Doraemon",
     description: "What's troubling you?",
-    href: "/Doraemon",
+    href: "https://doraemon.young04.top/",
     cta: "Learn more",
     newTab: true,
     "data-cursor": "mouse",
